@@ -1,0 +1,9 @@
+# Requiere Python 3.9+
+#
+# server.py y load_olist.py solo usan la librería estándar
+# (argparse, csv, datetime, decimal, json, os, random, re, sqlite3, sys,
+# collections, http.server). Con SQLite (modo por defecto) no hace falta
+# instalar nada.
+
+# Opcional: solo para `python server.py --backend redshift`
+redshift_connector>=2.2.0,<3
