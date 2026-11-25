@@ -59,7 +59,10 @@ h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px}
 .sub{color:var(--muted)}
 .controls{display:flex;align-items:center;gap:10px}
 .select{position:relative;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted)}
-.select select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--text);font:inherit;font-weight:500;cursor:pointer;outline:none;padding-right:22px}
+.select select{appearance:none;-webkit-appearance:none;border:0;background:var(--surface);color:var(--text);font:inherit;font-weight:500;cursor:pointer;outline:none;padding-right:22px}
+/* La lista desplegable nativa toma su fondo del select: sin esto, en modo oscuro sale blanca con texto claro */
+.select select option{background:var(--surface);color:var(--text)}
+.select select option:checked{background:var(--surface-2)}
 /* Segmentador (categorías › productos), estilo Power BI */
 .slicer{position:relative}
 .slicer-btn{cursor:pointer;font:inherit;max-width:290px;text-align:left}
