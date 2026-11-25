@@ -1,12 +1,12 @@
 # Executive Dashboard
 
-Dashboard ejecutivo minimalista en un solo `.html` (web + móvil, modo claro/oscuro), alimentado por SQL. Funciona con datos reales de e-commerce (Olist) o con una base ficticia, sobre SQLite o Amazon Redshift.
+Dashboard ejecutivo minimalista en un solo `.html` (web + móvil, modo claro/oscuro), alimentado por SQL. Funciona con datos reales de e-commerce (Olist) o con una base ficticia, sobre SQLite o PostgreSQL.
 
 ## Requisitos
 
 - Python 3.9+
 - Nada más. `server.py` y `load_olist.py` solo usan la librería estándar.
-- Opcional: `redshift_connector`, solo para `--backend redshift` (ver [requirements.txt](requirements.txt)).
+- Opcional: `psycopg`, solo para `--backend postgres` (ver [requirements.txt](requirements.txt)).
 
 ## Inicio rápido
 
@@ -26,13 +26,13 @@ Abre **http://localhost:8000**. La primera vez se crea `data/exec_dash.db` (SQLi
 | Opción | Variable de entorno | Por defecto | Descripción |
 |---|---|---|---|
 | `--dataset {olist,demo}` | `DATASET` | `olist` | Datos reales de Olist o base ficticia |
-| `--backend {sqlite,redshift}` | `DB_BACKEND` | `sqlite` | Motor de base de datos |
+| `--backend {sqlite,postgres}` | `DB_BACKEND` | `sqlite` | Motor de base de datos |
 | `--port N` | `PORT` | `8000` | Puerto del servidor (escucha en `127.0.0.1`) |
-| `--reset` | | | Regenera la base ficticia SQLite |
+| `--reset` | | | Regenera la base ficticia (SQLite o el esquema `exec_dash` de PostgreSQL) |
 
 ### Entorno virtual (opcional)
 
-Solo hace falta para instalar `redshift_connector`.
+Solo hace falta para instalar `psycopg` (PostgreSQL).
 
 ```powershell
 python -m venv .venv
@@ -47,7 +47,7 @@ executive-dashboard/
 ├── dashboard.html              # Dashboard (web + móvil)
 ├── server.py                   # Servidor + API (solo librería estándar)
 ├── load_olist.py               # Carga el dataset público de Olist
-├── requirements.txt            # Dependencias opcionales (Redshift)
+├── requirements.txt            # Dependencias opcionales (PostgreSQL)
 ├── data/                       # Bases SQLite y CSV crudos (no se suben a Git)
 │   └── raw/olist/              #   CSV de Kaggle
 └── sql/
@@ -56,8 +56,8 @@ executive-dashboard/
     │   ├── 01_seed_demo.sql    #   datos ficticios
     │   ├── 01_schema_seed.sql
     │   └── 02_queries.sql      #   consultas del dashboard
-    └── redshift/               # Mismo modelo para Amazon Redshift
-        ├── 01_schema_seed.sql
+    └── postgres/               # Mismo modelo para PostgreSQL
+        ├── 01_schema_seed.sql  #   esquema exec_dash + datos ficticios
         └── 02_queries.sql
 ```
 
@@ -90,7 +90,7 @@ En el dashboard, con Olist:
 ## Cómo fluye la data
 
 ```
-SQLite / Redshift  →  sql/<motor>/02_queries.sql  →  server.py (/api/dashboard)  →  dashboard.html
+SQLite / PostgreSQL  →  sql/<motor>/02_queries.sql  →  server.py (/api/dashboard)  →  dashboard.html
 ```
 
 Cada bloque `-- name: <clave>` de `02_queries.sql` es un dataset del JSON:
@@ -112,12 +112,26 @@ El navegador calcula los KPIs (ingresos, gastos, utilidad, margen y sus variacio
 | GET | `/api/kpis` | KPIs mensuales calculados en SQL |
 | POST | `/api/simular-venta` | Inserta una venta aleatoria (solo base ficticia) |
 
-## Usar Amazon Redshift
+## Usar PostgreSQL
 
-1. Ejecuta `sql/redshift/01_schema_seed.sql` (crea el esquema `exec_dash`).
-2. `pip install -r requirements.txt`
-3. Define `REDSHIFT_HOST`, `REDSHIFT_USER` y `REDSHIFT_PASSWORD` (opcionales: `REDSHIFT_DB`, por defecto `dev`, y `REDSHIFT_PORT`, por defecto `5439`).
-4. `python server.py --backend redshift`
+PostgreSQL es gratuito. Puedes instalarlo en tu PC ([postgresql.org/download](https://www.postgresql.org/download/)) o usar el plan gratuito de un servicio en la nube como [Neon](https://neon.tech) o [Supabase](https://supabase.com).
+
+1. `pip install -r requirements.txt` (instala `psycopg`).
+2. Indica cómo conectarse, con **una** de estas dos opciones:
+   - `DATABASE_URL`: la cadena de conexión completa. Es lo que entregan Neon y Supabase.
+   - Las variables estándar de PostgreSQL: `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER` y `PGPASSWORD`.
+3. `python server.py --backend postgres`
+
+```powershell
+$env:DATABASE_URL = "postgresql://usuario:clave@localhost:5432/postgres"
+python server.py --backend postgres
+```
+
+La primera vez, `server.py` crea el esquema `exec_dash` y lo llena con 24 meses de datos ficticios ([sql/postgres/01_schema_seed.sql](sql/postgres/01_schema_seed.sql)). En la barra lateral aparece *Conectado · PostgreSQL · datos ficticios* y *+ Simular venta* inserta ventas en la base.
+
+- `--reset` borra y recrea el esquema `exec_dash` (solo ese esquema, el resto de la base no se toca).
+- Con PostgreSQL se usan siempre los datos ficticios. `--dataset` solo aplica a SQLite.
+- No guardes la contraseña en el código ni en Git. `.env` ya está en `.gitignore`.
 
 ## Modo demo
 

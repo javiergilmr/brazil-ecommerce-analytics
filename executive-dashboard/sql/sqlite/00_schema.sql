@@ -2,7 +2,7 @@
 -- Executive Dashboard · Esquema (SQLite)
 -- Lo usan las dos fuentes: la base ficticia (01_seed_demo.sql) y la
 -- carga del dataset público de Olist (load_olist.py).
--- Mismo modelo que sql/redshift/01_schema_seed.sql.
+-- Mismo modelo que sql/postgres/01_schema_seed.sql.
 -- =====================================================================
 
 PRAGMA foreign_keys = ON;

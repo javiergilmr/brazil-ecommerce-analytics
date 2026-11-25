@@ -4,7 +4,7 @@ Repositorio de dashboards de ventas. Por ahora contiene un proyecto:
 
 | Proyecto | Descripción |
 |---|---|
-| [executive-dashboard](executive-dashboard/) | Dashboard ejecutivo en un solo `.html` (web + móvil, modo claro/oscuro) con KPIs de ingresos, gastos, utilidad y margen. Lo alimenta SQL desde SQLite o Amazon Redshift, con datos reales de e-commerce (Olist) o una base ficticia. |
+| [executive-dashboard](executive-dashboard/) | Dashboard ejecutivo en un solo `.html` (web + móvil, modo claro/oscuro) con KPIs de ingresos, gastos, utilidad y margen. Lo alimenta SQL desde SQLite o PostgreSQL, con datos reales de e-commerce (Olist) o una base ficticia. |
 
 ## Inicio rápido
 
@@ -32,15 +32,15 @@ sales-dashboard/
     ├── dashboard.html          #   front-end (un solo archivo)
     ├── server.py               #   servidor + API
     ├── load_olist.py           #   carga del dataset Olist
-    ├── requirements.txt        #   dependencias opcionales (Redshift)
+    ├── requirements.txt        #   dependencias opcionales (PostgreSQL)
     ├── data/                   #   bases SQLite y CSV (fuera de Git)
-    └── sql/                    #   esquema y consultas (SQLite / Redshift)
+    └── sql/                    #   esquema y consultas (SQLite / PostgreSQL)
 ```
 
 ## Tecnologías
 
 - **Back-end:** Python (solo librería estándar: `http.server`, `sqlite3`)
-- **Base de datos:** SQLite (local) o Amazon Redshift
+- **Base de datos:** SQLite (local) o PostgreSQL
 - **Front-end:** HTML, CSS y JavaScript en un solo archivo
 
 ## Datos

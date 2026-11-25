@@ -1,7 +1,7 @@
 -- =====================================================================
--- Executive Dashboard · Consultas que alimentan el dashboard (Redshift)
+-- Executive Dashboard · Consultas que alimentan el dashboard (PostgreSQL)
 -- Cada bloque "-- name: <clave>" devuelve un dataset del JSON que
--- consume dashboard.html. api.py lee este archivo y las ejecuta.
+-- consume dashboard.html. server.py lee este archivo y las ejecuta.
 -- =====================================================================
 
 -- name: ingresos_categoria
@@ -11,7 +11,7 @@ SELECT TO_CHAR(DATE_TRUNC('month', f.fecha), 'YYYY-MM') AS mes,
 FROM exec_dash.fact_ingresos f
 JOIN exec_dash.dim_producto p          ON p.producto_id  = f.producto_id
 JOIN exec_dash.dim_categoria_ingreso c ON c.categoria_id = p.categoria_id
-WHERE f.fecha >= DATEADD(month, -23, DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)))
+WHERE f.fecha >= DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)) - INTERVAL '23 months'
 GROUP BY 1, 2
 ORDER BY 1, 2;
 
@@ -21,7 +21,7 @@ SELECT TO_CHAR(DATE_TRUNC('month', g.fecha), 'YYYY-MM') AS mes,
        ROUND(SUM(g.monto), 0)                           AS gastos
 FROM exec_dash.fact_gastos g
 JOIN exec_dash.dim_categoria_gasto c ON c.categoria_id = g.categoria_id
-WHERE g.fecha >= DATEADD(month, -23, DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)))
+WHERE g.fecha >= DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)) - INTERVAL '23 months'
 GROUP BY 1, 2
 ORDER BY 1, 2;
 
@@ -33,7 +33,7 @@ SELECT TO_CHAR(DATE_TRUNC('month', f.fecha), 'YYYY-MM') AS mes,
 FROM exec_dash.fact_ingresos f
 JOIN exec_dash.dim_producto p          ON p.producto_id  = f.producto_id
 JOIN exec_dash.dim_categoria_ingreso c ON c.categoria_id = p.categoria_id
-WHERE f.fecha >= DATEADD(month, -23, DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)))
+WHERE f.fecha >= DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)) - INTERVAL '23 months'
 GROUP BY 1, 2, 3
 ORDER BY 1, 4 DESC;
 
@@ -74,7 +74,7 @@ SELECT TO_CHAR(DATE_TRUNC('month', fecha), 'YYYY-MM') AS mes,
        COUNT(DISTINCT cliente)                        AS clientes,
        ROUND(SUM(monto), 0)                           AS ingresos
 FROM exec_dash.fact_ingresos
-WHERE fecha >= DATEADD(month, -23, DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)))
+WHERE fecha >= DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)) - INTERVAL '23 months'
 GROUP BY 1
 ORDER BY 1;
 
@@ -93,7 +93,7 @@ SELECT TO_CHAR(DATE_TRUNC('month', f.fecha), 'YYYY-MM') AS mes,
 FROM exec_dash.fact_ingresos f
 JOIN exec_dash.dim_producto p          ON p.producto_id  = f.producto_id
 JOIN exec_dash.dim_categoria_ingreso c ON c.categoria_id = p.categoria_id
-WHERE f.fecha >= DATEADD(month, -23, DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)))
+WHERE f.fecha >= DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)) - INTERVAL '23 months'
 GROUP BY 1, 2
 ORDER BY 1, 2;
 
@@ -104,6 +104,6 @@ SELECT TO_CHAR(DATE_TRUNC('month', f.fecha), 'YYYY-MM') AS mes,
        COUNT(DISTINCT f.cliente)                        AS clientes
 FROM exec_dash.fact_ingresos f
 JOIN exec_dash.dim_producto p ON p.producto_id = f.producto_id
-WHERE f.fecha >= DATEADD(month, -23, DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)))
+WHERE f.fecha >= DATE_TRUNC('month', (SELECT MAX(fecha) FROM exec_dash.fact_ingresos)) - INTERVAL '23 months'
 GROUP BY 1, 2
 ORDER BY 1, 2;

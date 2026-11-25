@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Executive Dashboard · Base de datos ficticia local (SQLite)
--- Mismo modelo que sql/redshift/01_schema_seed.sql.
+-- Mismo modelo que sql/postgres/01_schema_seed.sql.
 -- server.py lo ejecuta automáticamente si data/exec_dash.db no existe.
 -- =====================================================================
 

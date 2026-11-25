@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Executive Dashboard · Consultas (SQLite)
--- Equivalentes 1:1 a sql/redshift/02_queries.sql (mismas columnas).
+-- Equivalentes 1:1 a sql/postgres/02_queries.sql (mismas columnas).
 -- Cada bloque "-- name: <clave>" es un dataset del JSON del dashboard.
 -- La ventana de 24 meses se ancla a la fecha más reciente de los datos
 -- (no a hoy), para que funcione igual con datos históricos como Olist.

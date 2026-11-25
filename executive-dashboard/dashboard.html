@@ -352,7 +352,7 @@ td .rank{color:var(--faint);margin-right:8px}
    1. CONFIGURACIÓN DE LA FUENTE DE DATOS
    - 'mock' : datos ficticios generados aquí (misma forma que el SQL)
    - 'api'  : JSON desde server.py, que ejecuta sql/<motor>/02_queries.sql
-              sobre SQLite (base ficticia local) o Amazon Redshift.
+              sobre SQLite (base local) o PostgreSQL.
    Para conectarse: python server.py  →  http://localhost:8000
    ========================================================= */
 const qs = new URLSearchParams(location.search);
