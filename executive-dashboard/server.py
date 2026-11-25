@@ -6,7 +6,8 @@ Sirve dashboard.html y una API que consulta la base de datos con SQL.
   python server.py                      # Olist (data/olist.db, creada con load_olist.py)
   python server.py --dataset demo       # SQLite ficticia (sin descargar nada)
   python server.py --dataset demo --reset   # regenera la base ficticia
-  python server.py --backend redshift   # Amazon Redshift (pip install redshift_connector)
+  python server.py --backend postgres   # PostgreSQL (pip install -r requirements.txt)
+  python server.py --backend postgres --reset   # recrea el esquema exec_dash
 
 Luego abre http://localhost:8000
 
@@ -15,8 +16,9 @@ Endpoints:
   GET  /api/kpis            KPI mensuales calculados en SQL (validación)
   POST /api/simular-venta   inserta una venta aleatoria (demostración en vivo)
 
-Redshift usa: REDSHIFT_HOST, REDSHIFT_USER, REDSHIFT_PASSWORD,
-              REDSHIFT_DB (default dev), REDSHIFT_PORT (default 5439)
+PostgreSQL usa DATABASE_URL (ej. postgresql://usuario:clave@host:5432/base)
+o las variables estándar PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD.
+La primera vez crea el esquema exec_dash con datos ficticios.
 """
 import argparse
 import datetime
@@ -26,6 +28,7 @@ import os
 import random
 import re
 import sqlite3
+import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -111,29 +114,42 @@ class SQLiteBackend:
                      (detalle,))
 
 
-class RedshiftBackend:
-    name, label = "redshift", "Amazon Redshift · exec_dash"
+class PostgresBackend:
+    name, label = "postgres", "PostgreSQL · datos ficticios"
     meta = {"empresa": "Acme Corp", "moneda": "$", "readonly": False, "gastos_modelados": False}
 
     def __init__(self, reset=False):
-        import redshift_connector  # noqa: F401  (falla temprano si no está instalado)
+        try:
+            import psycopg
+        except ImportError:
+            raise SystemExit("Falta psycopg. Instálalo con: pip install -r requirements.txt")
+        # DATABASE_URL (ej. la cadena de Neon o Supabase) o, si no está, las variables
+        # estándar de PostgreSQL: PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD.
+        self.conninfo = os.environ.get("DATABASE_URL", "")
+        try:
+            conn = self.connect()
+        except psycopg.OperationalError as e:
+            raise SystemExit(f"No se pudo conectar a PostgreSQL: {str(e).strip()}\n"
+                             "Revisa DATABASE_URL (o PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD).")
+        try:
+            existe = conn.execute("SELECT to_regclass('exec_dash.fact_ingresos')").fetchone()[0]
+            if reset or existe is None:
+                with open(os.path.join(BASE, "sql", "postgres", "01_schema_seed.sql"), encoding="utf-8") as f:
+                    conn.execute(f.read())
+                conn.commit()
+                print("Esquema exec_dash creado con datos ficticios")
+        finally:
+            conn.close()
 
     def connect(self):
-        import redshift_connector
-        return redshift_connector.connect(
-            host=os.environ["REDSHIFT_HOST"],
-            database=os.environ.get("REDSHIFT_DB", "dev"),
-            port=int(os.environ.get("REDSHIFT_PORT", 5439)),
-            user=os.environ["REDSHIFT_USER"],
-            password=os.environ["REDSHIFT_PASSWORD"],
-        )
+        import psycopg
+        return psycopg.connect(self.conninfo, connect_timeout=10)
 
     def insert_sale(self, conn, cliente, producto_id, monto, detalle):
-        cur = conn.cursor()
-        cur.execute("INSERT INTO exec_dash.fact_ingresos (fecha, cliente, producto_id, monto) "
-                    "VALUES (CURRENT_DATE, %s, %s, %s)", (cliente, producto_id, monto))
-        cur.execute("INSERT INTO exec_dash.log_actividad (ts, tipo, titulo, detalle) "
-                    "VALUES (GETDATE(), 'venta', 'Nueva venta registrada', %s)", (detalle,))
+        conn.execute("INSERT INTO exec_dash.fact_ingresos (fecha, cliente, producto_id, monto) "
+                     "VALUES (CURRENT_DATE, %s, %s, %s)", (cliente, producto_id, monto))
+        conn.execute("INSERT INTO exec_dash.log_actividad (ts, tipo, titulo, detalle) "
+                     "VALUES (date_trunc('second', NOW()), 'venta', 'Nueva venta registrada', %s)", (detalle,))
 
 
 def run_query(backend, conn, sql):
@@ -213,14 +229,17 @@ class Handler(SimpleHTTPRequestHandler):
 
 def main():
     ap = argparse.ArgumentParser(description="Executive Dashboard · servidor local")
-    ap.add_argument("--backend", choices=["sqlite", "redshift"], default=os.environ.get("DB_BACKEND", "sqlite"))
+    ap.add_argument("--backend", choices=["sqlite", "postgres"], default=os.environ.get("DB_BACKEND", "sqlite"))
     ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000)))
     ap.add_argument("--dataset", choices=list(FUENTES), default=os.environ.get("DATASET", "olist"),
                     help="con SQLite: olist (dataset público, por defecto) o demo (ficticio)")
-    ap.add_argument("--reset", action="store_true", help="regenerar la base ficticia SQLite")
+    ap.add_argument("--reset", action="store_true", help="regenerar la base ficticia (SQLite o PostgreSQL)")
     args = ap.parse_args()
+    # En Windows, con la salida redirigida a un archivo o pipe (cp1252), "→" haría fallar el print.
+    sys.stdout.reconfigure(errors="replace")
 
-    Handler.backend = SQLiteBackend(args.dataset, args.reset) if args.backend == "sqlite" else RedshiftBackend()
+    Handler.backend = (SQLiteBackend(args.dataset, args.reset) if args.backend == "sqlite"
+                       else PostgresBackend(args.reset))
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     print(f"Executive Dashboard → http://localhost:{args.port}   (base: {Handler.backend.label})")
     try:
