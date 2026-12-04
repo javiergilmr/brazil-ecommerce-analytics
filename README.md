@@ -30,6 +30,7 @@ sales-dashboard/
 ├── README.md
 └── executive-dashboard/        # Dashboard ejecutivo
     ├── dashboard.html          #   front-end (un solo archivo)
+    ├── sobre-mi.html           #   página "Sobre mí"
     ├── server.py               #   servidor + API
     ├── load_olist.py           #   carga del dataset Olist
     ├── requirements.txt        #   dependencias opcionales (PostgreSQL)

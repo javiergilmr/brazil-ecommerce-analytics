@@ -45,6 +45,8 @@ pip install -r requirements.txt
 ```
 executive-dashboard/
 ├── dashboard.html              # Dashboard (web + móvil)
+├── sobre-mi.html               # Página "Sobre mí"
+├── img/                        # Foto de la página "Sobre mí"
 ├── server.py                   # Servidor + API (solo librería estándar)
 ├── load_olist.py               # Carga el dataset público de Olist
 ├── requirements.txt            # Dependencias opcionales (PostgreSQL)
