@@ -1,6 +1,6 @@
 # Executive Dashboard
 
-Dashboard ejecutivo minimalista en un solo `.html` (web + móvil, modo claro/oscuro), alimentado por SQL. Funciona con datos reales de e-commerce (Olist) o con una base ficticia, sobre SQLite o PostgreSQL.
+Dashboard ejecutivo de estilo *glassmorphism* en un solo `.html` (web + móvil, oscuro por defecto y con modo claro), alimentado por SQL. Funciona con datos reales de e-commerce (Olist) o con una base ficticia, sobre SQLite o PostgreSQL.
 
 ## Requisitos
 
@@ -14,7 +14,7 @@ Dashboard ejecutivo minimalista en un solo `.html` (web + móvil, modo claro/osc
 python server.py --dataset demo
 ```
 
-Abre **http://localhost:8000**. La primera vez se crea `data/exec_dash.db` (SQLite) con 24 meses de datos ficticios y el dashboard se conecta a la base de forma automática. En la barra lateral aparece *Conectado · SQLite*.
+Abre **http://localhost:8000**. La primera vez se crea `data/exec_dash.db` (SQLite) con 24 meses de datos ficticios y el dashboard se conecta a la base de forma automática. En la cabecera aparece *Conectado · SQLite*.
 
 - **+ Simular venta** (en *Actividad reciente*) inserta una venta real en la base. Los KPIs y la actividad se actualizan al instante.
 - El dashboard se refresca solo cada 60 segundos.
@@ -127,7 +127,7 @@ $env:DATABASE_URL = "postgresql://usuario:clave@localhost:5432/postgres"
 python server.py --backend postgres
 ```
 
-La primera vez, `server.py` crea el esquema `exec_dash` y lo llena con 24 meses de datos ficticios ([sql/postgres/01_schema_seed.sql](sql/postgres/01_schema_seed.sql)). En la barra lateral aparece *Conectado · PostgreSQL · datos ficticios* y *+ Simular venta* inserta ventas en la base.
+La primera vez, `server.py` crea el esquema `exec_dash` y lo llena con 24 meses de datos ficticios ([sql/postgres/01_schema_seed.sql](sql/postgres/01_schema_seed.sql)). En la cabecera aparece *Conectado · PostgreSQL · datos ficticios* y *+ Simular venta* inserta ventas en la base.
 
 - `--reset` borra y recrea el esquema `exec_dash` (solo ese esquema, el resto de la base no se toca).
 - Con PostgreSQL se usan siempre los datos ficticios. `--dataset` solo aplica a SQLite.
