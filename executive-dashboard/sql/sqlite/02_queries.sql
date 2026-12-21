@@ -134,3 +134,45 @@ JOIN dim_producto p ON p.producto_id = g.producto_id
 WHERE g.fecha >= (SELECT date(max(fecha), 'start of month', '-23 months') FROM fact_ingresos)
 GROUP BY 1, 2
 ORDER BY 1, 2;
+
+
+-- name: entregas_mensual
+-- Cumplimiento de entrega y reseñas por mes de compra (solo Olist; vacío en la base ficticia).
+-- entregados = pedidos con entrega medible; tarde = llegó después de la fecha prometida.
+-- Se devuelven sumas (no promedios) para poder agregar varios meses en el navegador.
+SELECT strftime('%Y-%m', fecha)                                         AS mes,
+       count(tarde)                                                     AS entregados,
+       coalesce(sum(tarde), 0)                                          AS tardias,
+       round(coalesce(sum(dias_entrega), 0), 1)                         AS dias_total,
+       count(calificacion)                                              AS resenas,
+       coalesce(sum(calificacion), 0)                                   AS estrellas,
+       coalesce(sum(calificacion <= 2), 0)                              AS negativas,
+       count(CASE WHEN tarde = 1 THEN calificacion END)                 AS resenas_tarde,
+       coalesce(sum(CASE WHEN tarde = 1 THEN calificacion END), 0)      AS estrellas_tarde,
+       coalesce(sum(CASE WHEN tarde = 1 AND calificacion <= 2 THEN 1 ELSE 0 END), 0) AS negativas_tarde
+FROM fact_pedidos
+WHERE fecha >= (SELECT date(max(fecha), 'start of month', '-23 months') FROM fact_ingresos)
+GROUP BY 1
+ORDER BY 1;
+
+-- name: entregas_estado
+-- Ingresos y entregas por estado del cliente, en toda la ventana de 24 meses
+SELECT estado,
+       count(*)                  AS pedidos,
+       round(sum(ingreso), 0)    AS ingresos,
+       count(tarde)              AS entregados,
+       coalesce(sum(tarde), 0)   AS tardias,
+       round(avg(dias_entrega), 1) AS dias_prom
+FROM fact_pedidos
+WHERE fecha >= (SELECT date(max(fecha), 'start of month', '-23 months') FROM fact_ingresos)
+GROUP BY estado
+ORDER BY ingresos DESC;
+
+-- name: recompra
+-- Clientes únicos y cuántos compraron 2 o más veces (en la ventana de 24 meses)
+SELECT count(*)                        AS clientes,
+       coalesce(sum(n > 1), 0)         AS recompradores
+FROM (SELECT cliente, count(*) AS n
+      FROM fact_pedidos
+      WHERE fecha >= (SELECT date(max(fecha), 'start of month', '-23 months') FROM fact_ingresos)
+      GROUP BY cliente);

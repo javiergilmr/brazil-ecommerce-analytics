@@ -11,7 +11,7 @@ Opciones:
   --src <carpeta>   carpeta con los CSV (default: data/raw/olist)
 
 Qué es real y qué es modelado:
-  - Ingresos, categorías, clientes, fechas, fletes y reseñas: datos reales.
+  - Ingresos, categorías, clientes, fechas, fletes, entregas y reseñas: datos reales.
   - Gastos: Olist no publica costos, se modelan con los SUPUESTOS de abajo.
 """
 import argparse
@@ -20,6 +20,7 @@ import os
 import sqlite3
 import sys
 from collections import defaultdict
+from datetime import datetime
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE, "data", "olist.db")
@@ -135,7 +136,9 @@ def main():
         if r["order_status"] in ("canceled", "unavailable") or not (INICIO <= ts[:10] <= FIN):
             descartados += 1
             continue
-        pedidos[r["order_id"]] = {"ts": ts, "customer_id": r["customer_id"], "total": 0.0, "cat": None}
+        pedidos[r["order_id"]] = {"ts": ts, "customer_id": r["customer_id"], "total": 0.0, "cat": None,
+                                  "estado": r["order_status"], "entrega": r["order_delivered_customer_date"],
+                                  "prometida": r["order_estimated_delivery_date"]}
 
     clientes = {r["customer_id"]: r for r in leer(src, "customers")}
     productos = {r["product_id"]: (r["product_category_name"] or "").strip() for r in leer(src, "products")}
@@ -191,15 +194,34 @@ def main():
         lugar = f"{c.get('customer_city', '').title()}, {c.get('customer_state', '')}".strip(", ")
         actividad.append((iso(p["ts"]), "venta", "Nueva venta registrada",
                           f"{lugar} · {nombre_de(p['cat'])} · R${p['total']:,.0f}"))
-    resenas = [r for r in leer(src, "reviews")
-               if r["order_id"] in pedidos and r["review_score"] in ("1", "2")
-               and r["review_creation_date"][:10] <= FIN]
+    todas_resenas = [r for r in leer(src, "reviews") if r["order_id"] in pedidos]
+    resenas = [r for r in todas_resenas if r["review_score"] in ("1", "2") and r["review_creation_date"][:10] <= FIN]
     for r in sorted(resenas, key=lambda r: r["review_creation_date"], reverse=True)[:3]:
         texto = (r.get("review_comment_title") or r.get("review_comment_message") or "Sin comentario").strip()
         texto = texto if len(texto) <= 60 else texto[:57] + "…"
         cat = nombre_de(pedidos[r["order_id"]]["cat"])
         actividad.append((iso(r["review_creation_date"]), "resena", f"Reseña de {r['review_score']} estrella" +
                           ("s" if r["review_score"] != "1" else ""), f"{cat} · “{texto}”"))
+
+    # Pedidos: entrega (real vs. prometida) y reseña más reciente por pedido
+    ultima = {}                                   # order_id -> (answer_ts, score)
+    for r in todas_resenas:
+        t = r["review_answer_timestamp"]
+        if r["order_id"] not in ultima or t > ultima[r["order_id"]][0]:
+            ultima[r["order_id"]] = (t, int(r["review_score"]))
+    dias = lambda a, b: (datetime.fromisoformat(a) - datetime.fromisoformat(b)).total_seconds() / 86400
+    filas_pedidos = []
+    for oid, p in pedidos.items():
+        if p["total"] <= 0:                       # sin líneas de venta: no aporta ingreso
+            continue
+        medible = p["estado"] == "delivered" and bool(p["entrega"])
+        c = clientes.get(p["customer_id"], {})
+        filas_pedidos.append((
+            oid, p["ts"][:10], c.get("customer_unique_id"), c.get("customer_state"), round(p["total"], 2),
+            round(dias(p["entrega"], p["ts"]), 2) if medible else None,
+            round(dias(p["prometida"], p["ts"]), 2) if medible else None,
+            int(p["entrega"] > p["prometida"]) if medible else None,
+            ultima[oid][1] if medible and oid in ultima else None))
 
     # Escribir la base
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
@@ -215,6 +237,7 @@ def main():
     conn.executemany("INSERT INTO fact_ingresos (fecha, cliente, producto_id, monto) VALUES (?, ?, ?, ?)", ingresos)
     conn.executemany("INSERT INTO fact_gastos (fecha, categoria_id, categoria_ingreso_id, producto_id, descripcion, monto) "
                      "VALUES (?, ?, ?, ?, ?, ?)", gastos)
+    conn.executemany("INSERT INTO fact_pedidos VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", filas_pedidos)
     conn.executemany("INSERT INTO log_actividad (ts, tipo, titulo, detalle) VALUES (?, ?, ?, ?)", actividad)
     conn.commit()
     conn.close()
@@ -222,6 +245,7 @@ def main():
     total = sum(r[3] for r in ingresos)
     print(f"\nListo: {DB_PATH}")
     print(f"  Pedidos cargados : {len(pedidos):,}  (descartados: {descartados:,} cancelados o fuera de {INICIO} a {FIN})")
+    print(f"  Pedidos (entregas/reseñas): {len(filas_pedidos):,}")
     print(f"  Líneas de venta  : {len(ingresos):,}  ·  Ingresos: R${total:,.0f}")
     print(f"  Meses            : {len(mensual)}  ·  Categorías Olist: {len(dim_producto)}")
     print("\nSiguiente paso:  python server.py --dataset olist")
