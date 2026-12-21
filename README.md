@@ -10,6 +10,19 @@ Repositorio de portafolio de analítica de datos. Muestra el ciclo completo con 
 |---|---|
 | [executive-dashboard](executive-dashboard/) | Dashboard ejecutivo en un solo `.html` (web + móvil, modo claro/oscuro, **español · inglés · portugués**) alimentado por SQL (SQLite o PostgreSQL), más un notebook de análisis exploratorio. Datos reales de e-commerce (Olist) o una base ficticia. |
 
+## Vista previa
+
+![Recorrido del dashboard: KPIs en movimiento, filtro de categorías, entregas e insights, tres idiomas, modo oscuro y la página Acerca de](executive-dashboard/docs/img/demo.gif)
+
+| | |
+|---|---|
+| ![Dashboard principal](executive-dashboard/docs/img/01-dashboard.png) | ![Filtro de categorías tipo Power BI](executive-dashboard/docs/img/03-filtro-categorias.png) |
+| **Dashboard principal:** KPIs en cinta, ingresos vs. gastos y desglose por categoría. | **Filtro de categorías** tipo Power BI: todo el dashboard se recalcula. |
+| ![Entregas, cumplimiento por estado e insights](executive-dashboard/docs/img/02-entregas-insights.png) | ![Modo oscuro](executive-dashboard/docs/img/04-modo-oscuro.png) |
+| **Entregas e insights** calculados con datos reales. | **Modo oscuro**, además de claro. |
+| ![Página About Us en inglés](executive-dashboard/docs/img/05-about.png) | ![Vista móvil en portugués](executive-dashboard/docs/img/06-movil.png) |
+| **About Us**: propósito, proceso y transparencia de los datos (aquí en inglés). | **Móvil**, aquí en portugués. |
+
 ## Qué demuestra
 
 | Etapa | Dónde verlo |

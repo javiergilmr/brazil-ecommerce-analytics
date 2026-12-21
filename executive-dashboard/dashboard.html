@@ -252,7 +252,8 @@ td .rank{color:var(--faint);margin-right:8px}
 
 /* Responsive: móvil */
 @media (max-width:760px){
-  .app{grid-template-columns:1fr}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .main{min-width:0}
   .sidebar{display:none}
   .main{padding:16px 16px calc(92px + env(safe-area-inset-bottom))}
   .m-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
