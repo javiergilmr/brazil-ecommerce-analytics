@@ -1,4 +1,4 @@
-# Sales Dashboard
+# Brazil E-commerce Analytics
 
 > **Non-profit professional demonstration.** This is a portfolio project: it is not a commercial product and it is not affiliated with, sponsored by or endorsed by Olist. It uses the public Olist dataset under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (non-commercial use, with attribution).
 
@@ -44,8 +44,8 @@ The **About Us** page of the dashboard explains the purpose of the project and t
 Requires Python 3.9+. No dependencies to install.
 
 ```bash
-git clone https://github.com/javiergilmr/sales-dashboard.git
-cd sales-dashboard/executive-dashboard
+git clone https://github.com/javiergilmr/brazil-ecommerce-analytics.git
+cd brazil-ecommerce-analytics/executive-dashboard
 python server.py --dataset demo
 ```
 
@@ -61,7 +61,7 @@ The full steps are in the [project README](executive-dashboard/README.md).
 ## Structure
 
 ```
-sales-dashboard/
+brazil-ecommerce-analytics/
 ├── README.md
 └── executive-dashboard/        # Executive dashboard
     ├── dashboard.html          #   front end (single file)
