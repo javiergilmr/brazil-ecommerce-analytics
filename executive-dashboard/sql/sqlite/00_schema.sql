@@ -9,6 +9,7 @@ PRAGMA foreign_keys = ON;
 
 DROP TABLE IF EXISTS fact_ingresos;
 DROP TABLE IF EXISTS fact_gastos;
+DROP TABLE IF EXISTS fact_pedidos;
 DROP TABLE IF EXISTS log_actividad;
 DROP TABLE IF EXISTS dim_producto;
 DROP TABLE IF EXISTS dim_categoria_ingreso;
@@ -57,3 +58,19 @@ CREATE TABLE log_actividad (
     titulo    TEXT NOT NULL,
     detalle   TEXT
 );
+
+-- Un pedido por fila (solo Olist; vacía en la base ficticia). Permite medir
+-- entregas, reseñas y recompra, que no se pueden ver desde fact_ingresos
+-- (una fila por línea de pedido, sin id de pedido).
+CREATE TABLE fact_pedidos (
+    pedido_id    TEXT PRIMARY KEY,
+    fecha        TEXT NOT NULL,                -- fecha de compra 'YYYY-MM-DD'
+    cliente      TEXT,                         -- customer_unique_id
+    estado       TEXT,                         -- estado (UF) del cliente
+    ingreso      REAL NOT NULL,                -- precio + flete del pedido
+    dias_entrega REAL,                         -- compra -> entrega al cliente (NULL si no entregado)
+    dias_estimado REAL,                        -- compra -> fecha prometida
+    tarde        INTEGER,                      -- 1 si llegó después de lo prometido, 0 si no (NULL si no medible)
+    calificacion INTEGER                       -- reseña 1-5 (la más reciente), solo en pedidos con entrega medible
+);
+CREATE INDEX ix_pedidos_fecha ON fact_pedidos (fecha);

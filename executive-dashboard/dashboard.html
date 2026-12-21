@@ -104,6 +104,13 @@ label.sl-row,.sl-row label{cursor:pointer}
 /* KPIs */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
 .kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis.ticker{display:block;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:ticker linear infinite;will-change:transform}
+.ticker-group{display:flex;gap:16px;padding-right:16px}
+.ticker-group .kpi{width:300px;flex:none}
+.kpis.ticker:hover .ticker-track,.kpis.ticker:focus-within .ticker-track{animation-play-state:paused}
+@keyframes ticker{to{transform:translateX(-50%)}}
 .kpi-top{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:500}
 .tag{font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:1px 7px;margin-left:auto;white-space:nowrap}
 .kpi-ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);flex:none}
@@ -115,7 +122,6 @@ label.sl-row,.sl-row label{cursor:pointer}
 .delta.bad{color:var(--down);background:var(--down-bg)}
 .delta.flat{color:var(--muted);background:var(--surface-2)}
 .vs{display:block;font-size:11.5px;color:var(--faint);margin-top:6px}
-[hidden]{display:none!important}
 .deltas{display:flex;flex-direction:column;gap:6px}
 .deltas>div{display:flex;align-items:center;gap:6px}
 .deltas .vs{display:inline;margin:0}
@@ -183,6 +189,53 @@ td .rank{color:var(--faint);margin-right:8px}
 .act span{color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
 .act time{color:var(--faint);font-size:11.5px;display:block;margin-top:2px}
 
+[hidden]{display:none!important}
+.cx{margin:16px 0 0}
+#sec-cx .chart-wrap{height:340px}
+.ins{display:flex;flex-direction:column;gap:0}
+.ins-item{padding:13px 0;border-bottom:1px solid var(--border)}
+.ins-item:first-child{padding-top:2px}.ins-item:last-child{border-bottom:0;padding-bottom:0}
+.ins-item b{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.ins-item p{color:var(--muted);font-size:12.5px;line-height:1.5}
+.ins-item .act-next{display:block;margin-top:4px;color:var(--text);font-size:12.5px}
+.ins-item .act-next::before{content:"→ ";color:var(--accent);font-weight:600}
+.cx-note{margin-top:16px}
+.lang .seg button{padding:5px 8px;font-weight:600;letter-spacing:.02em}
+.foot-np{flex-basis:100%;margin-top:2px}
+.foot-np a{color:var(--accent);text-decoration:none;font-weight:500}.foot-np a:hover{text-decoration:underline}
+/* About */
+.about{display:flex;flex-direction:column;gap:16px;max-width:1100px}
+.ab-banner{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.ab-banner .kpi-ico{--c:var(--accent)}
+.ab-banner h2{font-size:15px;font-weight:700;margin-bottom:4px}
+.ab-banner p{color:var(--muted);font-size:13px;line-height:1.55}
+.ab-banner strong,.ab-d strong{color:var(--text);font-weight:600}
+.about .card-title{margin-bottom:10px}
+.ab-p{color:var(--muted);font-size:13.5px;line-height:1.6}
+.about h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:18px 0 8px}
+.ab-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ab-list li{position:relative;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.5}
+.ab-list li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.ab-list a,.ab-p a{color:var(--accent);text-decoration:none}.ab-list a:hover{text-decoration:underline}
+.ab-author{display:flex;flex-direction:column;gap:12px}
+.ab-who{display:flex;align-items:center;gap:14px}
+.ab-who span.avatar{width:56px;height:56px;font-size:18px;color:var(--surface)}
+.ab-who b{display:block;font-size:16px;letter-spacing:-.01em}
+.ab-who span{color:var(--muted);font-size:12.5px}
+.ab-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ab-links a{border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:500;padding:7px 11px;border-radius:9px;text-decoration:none}
+.ab-links a:hover{background:var(--surface-2)}
+.ab-links a.primary{background:var(--text);color:var(--surface);border-color:var(--text)}
+.ab-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ab-step{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface-2)}
+.ab-step .n{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;margin-bottom:10px}
+.ab-step b{display:block;font-size:13.5px;margin-bottom:6px}
+.ab-step p{color:var(--muted);font-size:12.5px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+.ab-credit{color:var(--faint);font-size:12px;line-height:1.5;padding:0 4px}
+@media (max-width:1180px){.ab-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.ab-steps{grid-template-columns:1fr}.ab-banner{padding:14px}}
 .btn-sm{border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;font-weight:500;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .btn-sm:hover{background:var(--surface-2)}
 .btn-sm:disabled{opacity:.6;cursor:default}
@@ -199,7 +252,8 @@ td .rank{color:var(--faint);margin-right:8px}
 
 /* Responsive: móvil */
 @media (max-width:760px){
-  .app{grid-template-columns:1fr}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .main{min-width:0}
   .sidebar{display:none}
   .main{padding:16px 16px calc(92px + env(safe-area-inset-bottom))}
   .m-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
@@ -216,6 +270,8 @@ td .rank{color:var(--faint);margin-right:8px}
   .select select{width:100%;min-width:0;text-overflow:ellipsis}
   .kpis{gap:10px;margin-bottom:10px}
   .kpi.card{padding:14px}
+  .ticker-group{gap:10px;padding-right:10px}
+  .ticker-group .kpi{width:230px}
   .kpi-top{font-size:12px;gap:8px}
   .kpi-ico{width:24px;height:24px;border-radius:7px}
   .kpi-ico .ico{width:13px;height:13px}
@@ -242,7 +298,10 @@ td .rank{color:var(--faint);margin-right:8px}
   .donut-wrap{flex-direction:column;align-items:stretch}
   .donut{margin:0 auto 4px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}
+  .kpis.ticker{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .ticker-track{animation:none;transform:none}
+  .ticker-group[aria-hidden]{display:none}}
 </style>
 </head>
 <body>
@@ -250,7 +309,7 @@ td .rank{color:var(--faint);margin-right:8px}
   <aside class="sidebar">
     <div class="brand"><span class="logo">O</span>Olist Store</div>
     <nav class="nav" id="sideNav"></nav>
-    <div class="side-foot"><span class="dot" id="srcDot"></span><span id="srcLabel">Cargando…</span></div>
+    <div class="side-foot"><span class="dot" id="srcDot"></span><span id="srcLabel" data-i18n="src.loading">Cargando…</span></div>
   </aside>
 
   <main class="main" id="top">
@@ -261,19 +320,21 @@ td .rank{color:var(--faint);margin-right:8px}
 
     <header class="topbar">
       <div>
-        <p class="eyebrow">Resumen ejecutivo · E-commerce</p>
-        <h1>Executive Dashboard</h1>
-        <p class="sub"><span id="subLabel">Ventas del marketplace en Brasil</span> · <span id="periodLabel">—</span></p>
+        <p class="eyebrow" id="eyebrow" data-i18n="eyebrow">Resumen ejecutivo · E-commerce</p>
+        <h1 id="pageTitle">Executive Dashboard</h1>
+        <p class="sub" id="subDash"><span id="subLabel" data-i18n="sub.olist">Ventas del marketplace en Brasil</span> · <span id="periodLabel">—</span></p>
+        <p class="sub" id="subAbout" data-i18n="ab.sub" hidden></p>
       </div>
       <div class="controls">
-        <label class="select" title="Mes">
+        <div class="dash-ctl" style="display:contents" id="dashCtl">
+        <label class="select" data-i18n-title="month" title="Mes">
           <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          <select id="monthSel" aria-label="Mes"></select>
+          <select id="monthSel" data-i18n-aria="month" aria-label="Mes"></select>
           <svg class="ico chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
         </label>
         <div class="slicer" id="slicer">
           <button type="button" class="select slicer-btn" id="slicerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="slicerPanel"
-                  title="Categorías y productos: filtra los indicadores, la gráfica, las categorías y el Top 5">
+                  data-i18n-title="slicer.title" title="Categorías y productos: filtra los indicadores, la gráfica, las categorías y el Top 5">
             <svg class="ico" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg>
             <span id="slicerLabel">Todas las categorías</span>
             <svg class="ico chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
@@ -281,70 +342,140 @@ td .rank{color:var(--faint);margin-right:8px}
           <div class="slicer-panel" id="slicerPanel" hidden>
             <label class="slicer-search">
               <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" id="slicerSearch" placeholder="Buscar categoría o producto…" aria-label="Buscar categoría o producto" autocomplete="off">
+              <input type="search" id="slicerSearch" data-i18n-ph="slicer.ph" placeholder="Buscar categoría o producto…" data-i18n-aria="slicer.ph" aria-label="Buscar categoría o producto" autocomplete="off">
             </label>
             <div class="slicer-list" id="slicerList"></div>
-            <div class="slicer-foot"><span id="slicerCount"></span><button type="button" class="btn-sm" id="slicerClear">Limpiar</button></div>
+            <div class="slicer-foot"><span id="slicerCount"></span><button type="button" class="btn-sm" id="slicerClear" data-i18n="slicer.clear">Limpiar</button></div>
           </div>
         </div>
-        <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema"></button>
+        </div>
+        <div class="lang" id="langSeg" role="group" data-i18n-aria="lang" aria-label="Idioma"><div class="seg">
+          <button data-l="es" title="Español">ES</button><button data-l="en" title="English">EN</button><button data-l="pt" title="Português">PT</button>
+        </div></div>
+        <button class="icon-btn" id="themeBtn" data-i18n-aria="theme" aria-label="Cambiar tema"></button>
         <div class="avatar">JG</div>
       </div>
     </header>
 
+    <div id="dashView">
     <section class="kpis" id="kpis"></section>
 
     <section class="grid-2">
       <article class="card" id="sec-trend">
         <div class="card-head">
-          <h2 class="card-title"><span id="trendTitle">Ingresos vs. Gastos</span> <span class="card-meta" id="trendMeta"></span></h2>
+          <h2 class="card-title"><span id="trendTitle" data-i18n="trend.revexp">Ingresos vs. Gastos</span> <span class="card-meta" id="trendMeta"></span></h2>
           <div class="seg" id="rangeSeg">
             <button data-r="6">6M</button><button data-r="12" class="on">12M</button><button data-r="24">24M</button>
           </div>
         </div>
         <div class="trend-sub">
           <div class="legend" id="trendLegend"></div>
-          <div class="seg" id="viewSeg" title="Comparar ingresos con gastos (modelados en Olist) o con clientes (dato real)">
-            <button data-v="fin" class="on">Gastos</button><button data-v="cli">Clientes</button>
+          <div class="seg" id="viewSeg" data-i18n-title="view.title" title="Comparar ingresos con gastos (modelados en Olist) o con clientes (dato real)">
+            <button data-v="fin" class="on" data-i18n="expenses">Gastos</button><button data-v="cli" data-i18n="customers">Clientes</button>
           </div>
         </div>
-        <div class="chart-wrap"><canvas id="trendChart" aria-label="Ingresos vs gastos por mes"></canvas></div>
+        <div class="chart-wrap"><canvas id="trendChart" data-i18n-aria="trend.alt" aria-label="Ingresos vs gastos por mes"></canvas></div>
       </article>
 
       <article class="card" id="sec-cat">
-        <div class="card-head"><h2 class="card-title">Ingresos por macro-categoría</h2><span class="card-meta" id="catMeta"></span></div>
+        <div class="card-head"><h2 class="card-title" data-i18n="cat.title">Ingresos por macro-categoría</h2><span class="card-meta" id="catMeta"></span></div>
         <div class="cat-list" id="catList"></div>
-        <div class="cat-total"><span>Total ingresos</span><b id="catTotal">—</b></div>
+        <div class="cat-total"><span data-i18n="cat.total">Total ingresos</span><b id="catTotal">—</b></div>
       </article>
     </section>
 
     <section class="grid-3">
       <article class="card" id="sec-exp">
-        <div class="card-head"><h2 class="card-title">Distribución de gastos</h2><span class="tag" id="expTag" title="Olist no publica costos" hidden>Modelado</span></div>
+        <div class="card-head"><h2 class="card-title" data-i18n="exp.title">Distribución de gastos</h2><span class="tag" id="expTag" data-i18n="modeled" data-i18n-title="exp.tagtitle" title="Olist no publica costos" hidden>Modelado</span></div>
         <div class="donut-wrap">
-          <div class="donut"><canvas id="donutChart" aria-label="Distribución de gastos"></canvas>
-            <div class="donut-center"><b id="donutTotal">—</b><small>Total gastos</small></div>
+          <div class="donut"><canvas id="donutChart" data-i18n-aria="exp.alt" aria-label="Distribución de gastos"></canvas>
+            <div class="donut-center"><b id="donutTotal">—</b><small data-i18n="exp.total">Total gastos</small></div>
           </div>
           <div class="leg-list" id="expLegend"></div>
         </div>
-        <p class="note" id="expNote" hidden>Olist no publica costos. Los gastos se estiman con los supuestos de load_olist.py; ingresos, clientes y fletes son datos reales.</p>
+        <p class="note" id="expNote" data-i18n="exp.note" hidden>Olist no publica costos. Los gastos se estiman con los supuestos de load_olist.py; ingresos, clientes y fletes son datos reales.</p>
       </article>
 
       <article class="card" id="sec-top">
-        <div class="card-head"><h2 class="card-title">Top 5 categorías de producto</h2><span class="card-meta" id="topMeta"></span></div>
+        <div class="card-head"><h2 class="card-title" data-i18n="top.title">Top 5 categorías de producto</h2><span class="card-meta" id="topMeta"></span></div>
         <table>
-          <thead><tr><th>Categoría</th><th class="r">Ingresos</th><th class="r">Var.</th></tr></thead>
+          <thead><tr><th data-i18n="th.cat">Categoría</th><th class="r" data-i18n="revenue">Ingresos</th><th class="r" data-i18n="th.var">Var.</th></tr></thead>
           <tbody id="topBody"></tbody>
         </table>
       </article>
 
       <article class="card" id="sec-act">
-        <div class="card-head"><h2 class="card-title">Actividad reciente</h2><button class="btn-sm" id="simBtn" hidden>+ Simular venta</button></div>
+        <div class="card-head"><h2 class="card-title" data-i18n="act.title">Actividad reciente</h2><button class="btn-sm" id="simBtn" data-i18n="sim" hidden>+ Simular venta</button></div>
         <div class="act-list" id="actList"></div>
       </article>
     </section>
 
-    <footer class="foot"><span id="footSrc"></span><span id="footTime"></span></footer>
+    <section class="grid-2 cx" id="sec-cx" hidden>
+      <article class="card">
+        <div class="card-head"><h2 class="card-title"><span data-i18n="cx.title">Entregas y satisfacción</span> <span class="card-meta" data-i18n="cx.meta">datos reales · no usa el filtro de categorías</span></h2>
+          <div class="legend" id="cxLegend"></div></div>
+        <div class="chart-wrap"><canvas id="cxChart" data-i18n-aria="cx.alt" aria-label="Entregas tardías y calificación por mes"></canvas></div>
+      </article>
+      <article class="card" id="sec-states">
+        <div class="card-head"><h2 class="card-title" data-i18n="st.title">Cumplimiento por estado</h2><span class="card-meta" data-i18n="st.meta">periodo completo</span></div>
+        <table>
+          <thead><tr><th data-i18n="th.state">Estado</th><th class="r" data-i18n="th.pctrev">% ingresos</th><th class="r" data-i18n="cx.late">% tardías</th><th class="r" data-i18n="th.days">Días</th></tr></thead>
+          <tbody id="cxStates"></tbody>
+        </table>
+      </article>
+    </section>
+    <section class="cx" id="sec-ins" hidden>
+      <article class="card">
+        <div class="card-head"><h2 class="card-title" data-i18n="ins.title">Insights</h2><span class="card-meta" data-i18n="ins.meta">calculados sobre el periodo completo · detalle en analysis/eda_olist.ipynb</span></div>
+        <div class="ins" id="insList"></div>
+        <p class="note" data-i18n="ins.note"></p>
+      </article>
+    </section>
+
+    </div>
+
+    <div class="about" id="aboutView" hidden>
+      <section class="ab-banner" role="note">
+        <span class="kpi-ico"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+        <div><h2 data-i18n="ab.banner.t"></h2><p data-i18n-html="ab.banner.p"></p></div>
+      </section>
+      <section class="grid-2">
+        <article class="card">
+          <h2 class="card-title" data-i18n="ab.purpose.t"></h2>
+          <p class="ab-p" data-i18n="ab.purpose.p"></p>
+          <h3 data-i18n="ab.aim.t"></h3>
+          <ul class="ab-list"><li data-i18n="ab.aim.1"></li><li data-i18n="ab.aim.2"></li><li data-i18n="ab.aim.3"></li></ul>
+        </article>
+        <article class="card ab-author">
+          <h2 class="card-title" data-i18n="ab.author.t"></h2>
+          <div class="ab-who"><span class="avatar" id="abAvatar"></span><div><b id="abName"></b><span data-i18n="ab.author.role"></span></div></div>
+          <p class="ab-p" data-i18n="ab.author.p"></p>
+          <div class="ab-links" id="abLinks"></div>
+        </article>
+      </section>
+      <article class="card">
+        <h2 class="card-title" data-i18n="ab.flow.t"></h2>
+        <div class="ab-steps">
+          <div class="ab-step"><span class="n">1</span><b data-i18n="ab.s1.t"></b><p data-i18n="ab.s1.p"></p></div>
+          <div class="ab-step"><span class="n">2</span><b data-i18n="ab.s2.t"></b><p data-i18n="ab.s2.p"></p></div>
+          <div class="ab-step"><span class="n">3</span><b data-i18n="ab.s3.t"></b><p data-i18n="ab.s3.p"></p></div>
+          <div class="ab-step"><span class="n">4</span><b data-i18n="ab.s4.t"></b><p data-i18n="ab.s4.p"></p></div>
+        </div>
+      </article>
+      <section class="grid-2">
+        <article class="card ab-d">
+          <h2 class="card-title" data-i18n="ab.data.t"></h2>
+          <ul class="ab-list"><li data-i18n-html="ab.d1"></li><li data-i18n-html="ab.d2"></li><li data-i18n-html="ab.d3"></li><li data-i18n-html="ab.d4"></li><li data-i18n-html="ab.d5"></li></ul>
+        </article>
+        <article class="card">
+          <h2 class="card-title" data-i18n="ab.tools.t"></h2>
+          <div class="chips"><span class="chip">Python</span><span class="chip">SQL · SQLite</span><span class="chip">SQL · PostgreSQL</span><span class="chip">pandas</span><span class="chip">Matplotlib</span><span class="chip">Jupyter</span><span class="chip">Chart.js</span><span class="chip">HTML · CSS · JavaScript</span><span class="chip">Git · GitHub Actions</span></div>
+        </article>
+      </section>
+      <p class="ab-credit" data-i18n="ab.credit"></p>
+    </div>
+
+    <footer class="foot"><span id="footSrc"></span><span id="footTime"></span><span class="foot-np" id="footNp" data-i18n-html="foot.np"></span></footer>
   </main>
 
   <nav class="bottom-nav" id="bottomNav"></nav>
@@ -368,6 +499,41 @@ const CONFIG = {
   refreshMs: 60000
 };
 let META = null;
+
+/* =========================================================
+   i18n · Español / English / Português
+   T[clave] = [es, en, pt]. NAMES traduce nombres que llegan de la base (categorías,
+   productos, supuestos); lo que no esté en NAMES se muestra tal cual.
+   ========================================================= */
+const T = {"eyebrow":["Resumen ejecutivo · E-commerce","Executive summary · E-commerce","Resumo executivo · E-commerce"],"month":["Mes","Month","Mês"],"slicer.title":["Categorías y productos: filtra los indicadores, la gráfica, las categorías y el Top 5","Categories and products: filters the KPIs, the chart, the categories and the Top 5","Categorias e produtos: filtra os indicadores, o gráfico, as categorias e o Top 5"],"slicer.ph":["Buscar categoría o producto…","Search category or product…","Buscar categoria ou produto…"],"slicer.clear":["Limpiar","Clear","Limpar"],"theme":["Cambiar tema","Toggle theme","Alternar tema"],"lang":["Idioma","Language","Idioma"],"view.title":["Comparar ingresos con gastos (modelados en Olist) o con clientes (dato real)","Compare revenue with expenses (modeled in Olist) or with customers (real data)","Comparar receita com despesas (modeladas no Olist) ou com clientes (dado real)"],"expenses":["Gastos","Expenses","Despesas"],"customers":["Clientes","Customers","Clientes"],"revenue":["Ingresos","Revenue","Receita"],"trend.alt":["Ingresos vs gastos por mes","Revenue vs expenses by month","Receita vs despesas por mês"],"trend.revcust":["Ingresos y clientes","Revenue and customers","Receita e clientes"],"trend.revexp":["Ingresos vs. Gastos","Revenue vs. Expenses","Receita vs. Despesas"],"cat.title":["Ingresos por macro-categoría","Revenue by macro-category","Receita por macrocategoria"],"cat.total":["Total ingresos","Total revenue","Receita total"],"exp.title":["Distribución de gastos","Expense breakdown","Distribuição das despesas"],"modeled":["Modelado","Modeled","Modelado"],"exp.tagtitle":["Olist no publica costos","Olist does not publish costs","O Olist não publica custos"],"exp.total":["Total gastos","Total expenses","Total de despesas"],"exp.alt":["Distribución de gastos","Expense breakdown","Distribuição das despesas"],"exp.note":["Olist no publica costos. Los gastos se estiman con los supuestos de load_olist.py; ingresos, clientes y fletes son datos reales.","Olist does not publish costs. Expenses are estimated with the assumptions in load_olist.py; revenue, customers and freight are real data.","O Olist não publica custos. As despesas são estimadas com as premissas de load_olist.py; receita, clientes e frete são dados reais."],"top.title":["Top 5 categorías de producto","Top 5 product categories","Top 5 categorias de produto"],"th.cat":["Categoría","Category","Categoria"],"th.var":["Var.","Chg.","Var."],"act.title":["Actividad reciente","Recent activity","Atividade recente"],"sim":["+ Simular venta","+ Simulate sale","+ Simular venda"],"sim.busy":["Registrando…","Recording…","Registrando…"],"sim.ok":["✓ Venta registrada","✓ Sale recorded","✓ Venda registrada"],"sim.err":["Error al registrar","Error recording","Erro ao registrar"],"cx.title":["Entregas y satisfacción","Deliveries & satisfaction","Entregas e satisfação"],"cx.meta":["datos reales · no usa el filtro de categorías","real data · not affected by the category filter","dados reais · não usa o filtro de categorias"],"cx.late":["% tardías","% late","% atrasadas"],"cx.rating":["Calificación","Rating","Avaliação"],"cx.alt":["Entregas tardías y calificación por mes","Late deliveries and rating by month","Entregas atrasadas e avaliação por mês"],"st.title":["Cumplimiento por estado","Delivery performance by state","Cumprimento por estado"],"st.meta":["periodo completo","full period","período completo"],"th.state":["Estado","State","Estado"],"th.pctrev":["% ingresos","% revenue","% receita"],"th.days":["Días","Days","Dias"],"ins.title":["Insights","Insights","Insights"],"ins.meta":["calculados sobre el periodo completo · detalle en analysis/eda_olist.ipynb","computed over the full period · details in analysis/eda_olist.ipynb","calculados sobre o período completo · detalhes em analysis/eda_olist.ipynb"],"ins.note":["Asociación, no causalidad: una entrega tardía suele venir con otros problemas (producto dañado o incorrecto). Los gastos y la utilidad son modelados, por eso no se extraen conclusiones de rentabilidad.","Association, not causation: a late delivery often comes with other problems (damaged or wrong product). Expenses and profit are modeled, so no profitability conclusions are drawn.","Associação, não causalidade: uma entrega atrasada costuma vir com outros problemas (produto danificado ou errado). Despesas e lucro são modelados, por isso não se tiram conclusões de rentabilidade."],"foot.np":["Demostración profesional sin fines de lucro · datos de Olist (CC BY-NC-SA 4.0) · <a href=\"#about\" data-go=\"about\">Acerca de</a>","Non-profit professional demonstration · Olist data (CC BY-NC-SA 4.0) · <a href=\"#about\" data-go=\"about\">About Us</a>","Demonstração profissional sem fins lucrativos · dados do Olist (CC BY-NC-SA 4.0) · <a href=\"#about\" data-go=\"about\">Sobre nós</a>"],"nav.home":["Inicio","Home","Início"],"nav.fin":["Finanzas","Finance","Finanças"],"nav.cat":["Categorías","Categories","Categorias"],"nav.exp":["Gastos","Expenses","Despesas"],"nav.prod":["Productos","Products","Produtos"],"nav.act":["Actividad","Activity","Atividade"],"nav.ent":["Entregas","Deliveries","Entregas"],"nav.ins":["Insights","Insights","Insights"],"nav.about":["Acerca de","About Us","Sobre nós"],"k.rev":["Ingresos totales","Total revenue","Receita total"],"k.cust":["Clientes únicos","Unique customers","Clientes únicos"],"k.ticket":["Ticket por cliente","Ticket per customer","Ticket por cliente"],"k.exp":["Gastos totales","Total expenses","Despesas totais"],"k.profit":["Utilidad neta","Net profit","Lucro líquido"],"k.margin":["Margen de utilidad","Profit margin","Margem de lucro"],"k.ontime":["Entregas a tiempo","On-time deliveries","Entregas no prazo"],"k.rating":["Calificación media","Average rating","Avaliação média"],"k.days":["Días de entrega","Delivery days","Dias de entrega"],"vs.prev":["vs. mes ant.","vs. prev. month","vs. mês ant."],"vs.year":["vs. año ant.","vs. prev. year","vs. ano ant."],"tag.model.title":["Olist no publica costos: estimado con supuestos","Olist does not publish costs: estimated with assumptions","O Olist não publica custos: estimado com premissas"],"tag.prorated":["Prorrateado","Prorated","Rateado"],"tag.prorated.title":["Gastos repartidos según la participación de la categoría en los ingresos","Expenses allocated by the category's share of revenue","Despesas rateadas conforme a participação da categoria na receita"],"tag.allcats":["Todas las categorías","All categories","Todas as categorias"],"tag.allcats.title":["Estas métricas se calculan por pedido y no se filtran por categoría","These metrics are computed per order and are not filtered by category","Estas métricas são calculadas por pedido e não são filtradas por categoria"],"tag.approx":["≈ Aprox.","≈ Approx.","≈ Aprox."],"tag.approx.title":["Suma de varias categorías o productos: un cliente que compró en más de uno se cuenta más de una vez","Sum of several categories or products: a customer who bought in more than one is counted more than once","Soma de várias categorias ou produtos: um cliente que comprou em mais de um é contado mais de uma vez"],"sl.all":["Todas las categorías","All categories","Todas as categorias"],"sl.selall":["Seleccionar todo","Select all","Selecionar tudo"],"sl.collapse":["Contraer","Collapse","Recolher"],"sl.expand":["Expandir","Expand","Expandir"],"sl.none":["Sin resultados para “{q}”.","No results for “{q}”.","Sem resultados para “{q}”."],"sl.count":["{n} de {total} productos","{n} of {total} products","{n} de {total} produtos"],"sl.nofilter":["Sin filtro · todos los productos","No filter · all products","Sem filtro · todos os produtos"],"sl.more":["{a} y {n} más","{a} and {n} more","{a} e mais {n}"],"time.min":["Hace unos minutos","A few minutes ago","Há alguns minutos"],"time.h":["Hace {n} h","{n} h ago","Há {n} h"],"time.yday":["Ayer","Yesterday","Ontem"],"time.d":["Hace {n} días","{n} days ago","Há {n} dias"],"src.loading":["Cargando…","Loading…","Carregando…"],"src.conn":["Conectado · {l}","Connected · {l}","Conectado · {l}"],"src.demo":["Datos demo · {l}{n}","Demo data · {l}{n}","Dados demo · {l}{n}"],"src.nodb":[" (sin conexión a la base)"," (no database connection)"," (sem conexão com o banco)"],"foot.src":["Fuente: {s}","Source: {s}","Fonte: {s}"],"foot.mock":["datos ficticios en el navegador","fictitious data in the browser","dados fictícios no navegador"],"foot.upd":["Actualizado {t}","Updated {t}","Atualizado {t}"],"db.default":["Base de datos","Database","Banco de dados"],"sub.olist":["Ventas del marketplace en Brasil","Marketplace sales in Brazil","Vendas do marketplace no Brasil"],"sub.corp":["Rendimiento de la empresa","Company performance","Desempenho da empresa"],"period.cur":[" (en curso)"," (in progress)"," (em andamento)"],"act.sale":["Nueva venta registrada","New sale recorded","Nova venda registrada"],"act.rev1":["Reseña de 1 estrella","1-star review","Avaliação de 1 estrela"],"act.revN":["Reseña de {n} estrellas","{n}-star review","Avaliação de {n} estrelas"],"i1.t":["La entrega tardía es la principal fuente de mala reputación","Late delivery is the main source of bad reviews","A entrega atrasada é a principal fonte de má reputação"],"i1.p":["{late}% de los pedidos llega después de lo prometido. Su calificación media es {calT} ★ frente a {calOk} ★ a tiempo, y generan el {neg}% de las reseñas de 1–2 estrellas.","{late}% of orders arrive after the promised date. Their average rating is {calT} ★ versus {calOk} ★ for on-time orders, and they generate {neg}% of all 1–2 star reviews.","{late}% dos pedidos chegam depois do prometido. A avaliação média deles é {calT} ★ contra {calOk} ★ no prazo, e geram {neg}% das avaliações de 1–2 estrelas."],"i1.a":["Priorizar el cumplimiento logístico antes que otras palancas.","Prioritize logistics performance over other levers.","Priorizar o cumprimento logístico antes de outras alavancas."],"i2.t":["El incumplimiento se concentra en ciertos estados y meses","Late deliveries concentrate in certain states and months","O descumprimento se concentra em certos estados e meses"],"i2.p":["Más entregas tardías en {states}. El peor mes fue {month} con {pct}% de pedidos tardíos.","Most late deliveries in {states}. The worst month was {month} with {pct}% of orders late.","Mais entregas atrasadas em {states}. O pior mês foi {month}, com {pct}% de pedidos atrasados."],"i2.a":["Ajustar la fecha prometida por región y reforzar capacidad en picos de demanda.","Adjust the promised date by region and add capacity ahead of demand peaks.","Ajustar a data prometida por região e reforçar a capacidade nos picos de demanda."],"i3.t":["Casi nadie vuelve a comprar","Almost nobody buys again","Quase ninguém volta a comprar"],"i3.p":["Solo {rc}% de {n} clientes compró dos o más veces. En el análisis de recompra no depende de la calificación de la primera compra: mejorar la entrega no basta para generar lealtad.","Only {rc}% of {n} customers bought two or more times. In the repurchase analysis it does not depend on the first purchase's rating: improving delivery alone does not build loyalty.","Apenas {rc}% de {n} clientes comprou duas ou mais vezes. Na análise de recompra isso não depende da avaliação da primeira compra: melhorar a entrega não basta para gerar fidelidade."],"i3.a":["Probar una estrategia de retención (segunda compra, cupones, email) y medir si la recompra se mueve.","Test a retention strategy (second-purchase offers, coupons, email) and measure whether repurchase moves.","Testar uma estratégia de retenção (segunda compra, cupons, e-mail) e medir se a recompra se move."],"i4.t":["Ventas muy concentradas en el sureste","Sales heavily concentrated in the southeast","Vendas muito concentradas no sudeste"],"i4.p":["{s} aporta {a}% de los ingresos y los 3 primeros estados {b}%.","{s} accounts for {a}% of revenue and the top 3 states for {b}%.","{s} responde por {a}% da receita e os 3 primeiros estados por {b}%."],"i4.a":["Crecer fuera de esa zona exige resolver flete y tiempos de entrega.","Growing outside that region requires fixing freight cost and delivery times.","Crescer fora dessa região exige resolver frete e prazos de entrega."],"ab.eyebrow":["Acerca de este proyecto","About this project","Sobre este projeto"],"ab.sub":["Demostración profesional · sin fines de lucro","Professional demonstration · non-profit","Demonstração profissional · sem fins lucrativos"],"ab.banner.t":["Demostración profesional sin fines de lucro","Non-profit professional demonstration","Demonstração profissional sem fins lucrativos"],"ab.banner.p":["Este proyecto es una pieza de portafolio. No es un producto comercial: no se vende, no tiene publicidad, no cobra por su uso y no representa a ninguna empresa real. «Olist Store» aparece solo porque es el nombre del dataset público analizado; este proyecto <strong>no está afiliado, patrocinado ni respaldado por Olist</strong>.","This project is a portfolio piece. It is not a commercial product: it is not for sale, has no advertising, does not charge for use and does not represent any real company. “Olist Store” appears only because it is the name of the public dataset analyzed; this project is <strong>not affiliated with, sponsored by or endorsed by Olist</strong>.","Este projeto é uma peça de portfólio. Não é um produto comercial: não é vendido, não tem publicidade, não cobra pelo uso e não representa nenhuma empresa real. “Olist Store” aparece apenas por ser o nome do dataset público analisado; este projeto <strong>não é afiliado, patrocinado nem endossado pelo Olist</strong>."],"ab.purpose.t":["Propósito","Purpose","Propósito"],"ab.purpose.p":["Mostrar, con un caso real, que puedo llevar un análisis de datos de principio a fin: limpiar datos, analizarlos, comunicarlos en un tablero de BI y convertirlos en conclusiones accionables. Más que «construí un dashboard», la idea es explicar qué se encontró, por qué importa y qué haría un negocio al respecto.","To show, with a real case, that I can take a data analysis from start to finish: clean the data, analyze it, communicate it in a BI dashboard and turn it into actionable conclusions. Rather than “I built a dashboard”, the idea is to explain what was found, why it matters and what a business could do about it.","Mostrar, com um caso real, que consigo conduzir uma análise de dados do início ao fim: limpar os dados, analisá-los, comunicá-los em um painel de BI e transformá-los em conclusões acionáveis. Mais do que “construí um dashboard”, a ideia é explicar o que foi encontrado, por que importa e o que um negócio poderia fazer a respeito."],"ab.aim.t":["A qué apunta","What it aims at","A que se propõe"],"ab.aim.1":["Equipos de reclutamiento y líderes de datos/BI que quieran ver habilidades prácticas, no solo una lista de herramientas.","Hiring teams and data/BI leads who want to see practical skills, not just a list of tools.","Equipes de recrutamento e líderes de dados/BI que querem ver habilidades práticas, e não só uma lista de ferramentas."],"ab.aim.2":["Roles de análisis de datos, BI y analítica: limpieza, SQL, análisis exploratorio, visualización y comunicación de hallazgos.","Data analyst, BI and analytics roles: cleaning, SQL, exploratory analysis, visualization and communicating findings.","Funções de análise de dados, BI e analytics: limpeza, SQL, análise exploratória, visualização e comunicação de resultados."],"ab.aim.3":["Criterio y honestidad con los datos: separar lo real de lo modelado, documentar supuestos y declarar limitaciones.","Judgment and honesty with data: separating real from modeled, documenting assumptions and stating limitations.","Critério e honestidade com os dados: separar o real do modelado, documentar premissas e declarar limitações."],"ab.author.t":["Autoría","Authorship","Autoria"],"ab.author.role":["Proyecto de portafolio de analítica de datos","Data analytics portfolio project","Projeto de portfólio de análise de dados"],"ab.author.p":["Diseñado, analizado y construido de punta a punta como demostración de habilidades. El código, el notebook y la documentación son públicos.","Designed, analyzed and built end to end as a demonstration of skills. The code, notebook and documentation are public.","Projetado, analisado e construído de ponta a ponta como demonstração de habilidades. O código, o notebook e a documentação são públicos."],"ab.link.repo":["Ver el código en GitHub","View the code on GitHub","Ver o código no GitHub"],"ab.link.profile":["Perfil de GitHub","GitHub profile","Perfil no GitHub"],"ab.link.linkedin":["LinkedIn","LinkedIn","LinkedIn"],"ab.link.email":["Correo","Email","E-mail"],"ab.flow.t":["El proceso, de punta a punta","The process, end to end","O processo, de ponta a ponta"],"ab.s1.t":["Limpieza de datos","Data cleaning","Limpeza de dados"],"ab.s1.p":["12 verificaciones de calidad y 6 reglas de limpieza justificadas, con las filas afectadas por cada una: cancelados, reseñas duplicadas, productos sin categoría y precios atípicos.","12 quality checks and 6 justified cleaning rules, with the rows affected by each: canceled orders, duplicate reviews, uncategorized products and price outliers.","12 verificações de qualidade e 6 regras de limpeza justificadas, com as linhas afetadas por cada uma: cancelados, avaliações duplicadas, produtos sem categoria e preços atípicos."],"ab.s2.t":["Análisis","Analysis","Análise"],"ab.s2.p":["Análisis exploratorio en un notebook de Jupyter: tendencias y estacionalidad, categorías, geografía, entregas frente a reseñas, recompra y pagos.","Exploratory analysis in a Jupyter notebook: trends and seasonality, categories, geography, deliveries vs. reviews, repurchase and payments.","Análise exploratória em um notebook Jupyter: tendências e sazonalidade, categorias, geografia, entregas versus avaliações, recompra e pagamentos."],"ab.s3.t":["Inteligencia de negocio (BI)","Business intelligence (BI)","Business intelligence (BI)"],"ab.s3.p":["Este dashboard: modelo en SQL (SQLite y PostgreSQL), una API ligera en Python y una interfaz en un solo archivo HTML con filtros tipo Power BI, modo claro/oscuro y tres idiomas.","This dashboard: a SQL model (SQLite and PostgreSQL), a lightweight Python API and a single-file HTML interface with Power BI-style filters, light/dark mode and three languages.","Este dashboard: modelo em SQL (SQLite e PostgreSQL), uma API leve em Python e uma interface em um único arquivo HTML com filtros no estilo Power BI, modo claro/escuro e três idiomas."],"ab.s4.t":["Insights","Insights","Insights"],"ab.s4.p":["Seis hallazgos con evidencia y acción recomendada en el notebook; cuatro de ellos se calculan en vivo en este dashboard (sección Insights).","Six findings with evidence and a recommended action in the notebook; four of them are computed live in this dashboard (Insights section).","Seis conclusões com evidência e ação recomendada no notebook; quatro delas são calculadas ao vivo neste dashboard (seção Insights)."],"ab.tools.t":["Herramientas","Tools","Ferramentas"],"ab.data.t":["Datos y transparencia","Data & transparency","Dados e transparência"],"ab.d1":["<strong>Fuente:</strong> <a href=\"https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce\" target=\"_blank\" rel=\"noopener\">Brazilian E-Commerce Public Dataset by Olist</a> (Kaggle): unos 100 mil pedidos reales de Brasil, 2016–2018. Licencia <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC-SA 4.0</a>: uso no comercial y con atribución.","<strong>Source:</strong> <a href=\"https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce\" target=\"_blank\" rel=\"noopener\">Brazilian E-Commerce Public Dataset by Olist</a> (Kaggle): about 100k real orders from Brazil, 2016–2018. <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC-SA 4.0</a> license: non-commercial use with attribution.","<strong>Fonte:</strong> <a href=\"https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce\" target=\"_blank\" rel=\"noopener\">Brazilian E-Commerce Public Dataset by Olist</a> (Kaggle): cerca de 100 mil pedidos reais do Brasil, 2016–2018. Licença <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC-SA 4.0</a>: uso não comercial e com atribuição."],"ab.d2":["<strong>Datos reales:</strong> ingresos, pedidos, clientes, fletes, fechas de entrega y reseñas.","<strong>Real data:</strong> revenue, orders, customers, freight, delivery dates and reviews.","<strong>Dados reais:</strong> receita, pedidos, clientes, frete, datas de entrega e avaliações."],"ab.d3":["<strong>Datos modelados:</strong> Olist no publica costos. Gastos, utilidad y margen salen de supuestos documentados (60% de mercancía, 7% de marketing, etc.); por eso están marcados como «Modelado» y no se sacan conclusiones de rentabilidad.","<strong>Modeled data:</strong> Olist does not publish costs. Expenses, profit and margin come from documented assumptions (60% cost of goods, 7% marketing, etc.); that is why they are labeled “Modeled” and no profitability conclusions are drawn.","<strong>Dados modelados:</strong> o Olist não publica custos. Despesas, lucro e margem vêm de premissas documentadas (60% de mercadoria, 7% de marketing etc.); por isso estão marcados como “Modelado” e não se tiram conclusões de rentabilidade."],"ab.d4":["<strong>Datos ficticios:</strong> el modo «demo» (Acme Corp) usa información inventada solo para probar el dashboard.","<strong>Fictitious data:</strong> the “demo” mode (Acme Corp) uses made-up information only to test the dashboard.","<strong>Dados fictícios:</strong> o modo “demo” (Acme Corp) usa informações inventadas apenas para testar o dashboard."],"ab.d5":["<strong>Limitaciones:</strong> los datos son de 2016–2018; la relación entre entregas tardías y reseñas es una asociación, no una prueba de causalidad.","<strong>Limitations:</strong> the data is from 2016–2018; the link between late deliveries and reviews is an association, not proof of causation.","<strong>Limitações:</strong> os dados são de 2016–2018; a relação entre entregas atrasadas e avaliações é uma associação, não uma prova de causalidade."],"ab.credit":["Atribución: el dataset pertenece a Olist y se publicó en Kaggle bajo CC BY-NC-SA 4.0. Este proyecto es independiente y su uso es estrictamente no comercial.","Attribution: the dataset belongs to Olist and was published on Kaggle under CC BY-NC-SA 4.0. This project is independent and its use is strictly non-commercial.","Atribuição: o dataset pertence ao Olist e foi publicado no Kaggle sob CC BY-NC-SA 4.0. Este projeto é independente e seu uso é estritamente não comercial."]};
+const NAMES = {"Hogar y muebles":["Hogar y muebles","Home & furniture","Casa e móveis"],"Tecnología":["Tecnología","Technology","Tecnologia"],"Salud y belleza":["Salud y belleza","Health & beauty","Saúde e beleza"],"Moda y ocio":["Moda y ocio","Fashion & leisure","Moda e lazer"],"Otros":["Otros","Other","Outros"],"Costo de mercancía":["Costo de mercancía","Cost of goods","Custo da mercadoria"],"Logística":["Logística","Logistics","Logística"],"Comisiones de pago":["Comisiones de pago","Payment fees","Taxas de pagamento"],"Operaciones":["Operaciones","Operations","Operações"],"60% del precio de venta":["60% del precio de venta","60% of the sale price","60% do preço de venda"],"Flete real de cada pedido (dato real)":["Flete real de cada pedido (dato real)","Actual freight of each order (real data)","Frete real de cada pedido (dado real)"],"7% del precio de venta":["7% del precio de venta","7% of the sale price","7% do preço de venda"],"2.5% de lo cobrado":["2.5% de lo cobrado","2.5% of the amount charged","2,5% do valor cobrado"],"Costo fijo de R$25,000 al mes":["Costo fijo de R$25,000 al mes","Fixed cost of R$25,000 per month","Custo fixo de R$25.000 por mês"],"Olist · datos reales":["Olist · datos reales","Olist · real data","Olist · dados reais"],"SQLite · datos ficticios":["SQLite · datos ficticios","SQLite · fictitious data","SQLite · dados fictícios"],"PostgreSQL · datos ficticios":["PostgreSQL · datos ficticios","PostgreSQL · fictitious data","PostgreSQL · dados fictícios"],"muestra con la forma de Olist":["muestra con la forma de Olist","sample shaped like Olist","amostra no formato do Olist"],"Ventas":["Ventas","Sales","Vendas"],"Servicios":["Servicios","Services","Serviços"],"Productos":["Productos","Products","Produtos"],"Personal":["Personal","Staff","Pessoal"],"Desarrollo de Software":["Desarrollo de Software","Software Development","Desenvolvimento de Software"],"Implementaciones":["Implementaciones","Implementations","Implantações"],"Consultoría Premium":["Consultoría Premium","Premium Consulting","Consultoria Premium"],"Soporte Técnico":["Soporte Técnico","Technical Support","Suporte Técnico"],"Licencias":["Licencias","Licenses","Licenças"],"Capacitación":["Capacitación","Training","Capacitação"],"Auditoría":["Auditoría","Audit","Auditoria"],"Cama, mesa y baño":["Cama, mesa y baño","Bed, bath & table","Cama, mesa e banho"],"Belleza y salud":["Belleza y salud","Beauty & health","Beleza e saúde"],"Relojes y regalos":["Relojes y regalos","Watches & gifts","Relógios e presentes"],"Deporte y ocio":["Deporte y ocio","Sports & leisure","Esporte e lazer"],"Informática":["Informática","Computers & accessories","Informática"],"Muebles y decoración":["Muebles y decoración","Furniture & decor","Móveis e decoração"],"Artículos para el hogar":["Artículos para el hogar","Housewares","Utilidades domésticas"],"Artículos novedosos":["Artículos novedosos","Novelty items","Artigos diferentes"],"Automotriz":["Automotriz","Automotive","Automotivo"],"Herramientas y jardín":["Herramientas y jardín","Tools & garden","Ferramentas e jardim"],"Juguetes":["Juguetes","Toys","Brinquedos"],"Bebés":["Bebés","Baby","Bebês"],"Perfumería":["Perfumería","Perfumery","Perfumaria"],"Telefonía":["Telefonía","Telephony","Telefonia"],"Muebles de oficina":["Muebles de oficina","Office furniture","Móveis de escritório"],"Papelería":["Papelería","Stationery","Papelaria"],"Mascotas":["Mascotas","Pet shop","Pet shop"],"Computadoras":["Computadoras","Computers","Computadores"],"Instrumentos musicales":["Instrumentos musicales","Musical instruments","Instrumentos musicais"],"Electrónica":["Electrónica","Electronics","Eletrônicos"],"Pequeños electrodomésticos":["Pequeños electrodomésticos","Small appliances","Eletroportáteis"],"Electrodomésticos":["Electrodomésticos","Appliances","Eletrodomésticos"],"Consolas y videojuegos":["Consolas y videojuegos","Consoles & games","Consoles e games"],"Bolsos y accesorios":["Bolsos y accesorios","Bags & accessories","Bolsas e acessórios"],"Maletas":["Maletas","Luggage","Malas"],"Herramientas de construcción":["Herramientas de construcción","Construction tools","Ferramentas de construção"],"Construcción del hogar":["Construcción del hogar","Home construction","Casa e construção"],"Climatización":["Climatización","Climate control","Climatização"],"Muebles de sala":["Muebles de sala","Living room furniture","Móveis de sala"],"Alimentos":["Alimentos","Food","Alimentos"],"Bebidas":["Bebidas","Beverages","Bebidas"],"Audio":["Audio","Audio","Áudio"],"Libros":["Libros","Books","Livros"],"Telefonía fija":["Telefonía fija","Landline phones","Telefonia fixa"],"Agroindustria":["Agroindustria","Agribusiness","Agroindústria"],"Industria y negocios":["Industria y negocios","Industry & business","Indústria e negócios"],"Marketplace":["Marketplace","Marketplace","Marketplace"],"Muebles de cocina y jardín":["Muebles de cocina y jardín","Kitchen & garden furniture","Móveis de cozinha e jardim"],"Sin categoría":["Sin categoría","Uncategorized","Sem categoria"]};
+const LANGS = ['es', 'en', 'pt'];
+const LOC = { es: { num: 'en-US', date: 'es-PA' }, en: { num: 'en-US', date: 'en-US' }, pt: { num: 'pt-BR', date: 'pt-BR' } };
+const MONTHS = {
+  es: { s: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'], l: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'] },
+  en: { s: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], l: ['January','February','March','April','May','June','July','August','September','October','November','December'] },
+  pt: { s: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'], l: ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'] }
+};
+// Quién firma el proyecto (página "Acerca de"). Deja en blanco lo que no quieras mostrar.
+const ABOUT = {
+  name: 'Javier Gil', initials: 'JG',
+  github: 'https://github.com/javiergilmr', repo: 'https://github.com/javiergilmr/sales-dashboard',
+  linkedin: '', email: ''
+};
+let LANG = (() => {
+  const q = qs.get('lang'); if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem('exec-lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+  const n = (navigator.language || 'es').slice(0, 2).toLowerCase();
+  return LANGS.includes(n) ? n : 'en';
+})();
+const LI = () => LANGS.indexOf(LANG);
+const t = (k, p) => {
+  const e = T[k]; const v = e ? (e[LI()] || e[0]) : k;
+  return p ? v.replace(/\{(\w+)\}/g, (_, n) => (p[n] ?? '')) : v;
+};
+const nm = x => (NAMES[x] ? NAMES[x][LI()] : x);
+const NUMLOC = () => LOC[LANG].num;
+const nf = (v, d = 1) => Number(v).toLocaleString(NUMLOC(), { minimumFractionDigits: d, maximumFractionDigits: d });
 
 /* Forma del dataset (idéntica a la salida de queries.sql):
    ingresos_categoria : [{mes:'YYYY-MM', categoria, ingresos}]
@@ -479,7 +645,7 @@ async function loadDB(){
 }
 
 function normalize(raw){
-  const num = rows => (rows || []).map(r => { const o = { ...r }; ['ingresos','gastos','articulos','clientes'].forEach(k => { if (k in o) o[k] = Number(o[k]); }); return o; });
+  const num = rows => (rows || []).map(r => { const o = { ...r }; ['ingresos','gastos','articulos','clientes','pedidos','entregados','tardias','dias_total','dias_prom','resenas','estrellas','negativas','resenas_tarde','estrellas_tarde','negativas_tarde','recompradores'].forEach(k => { if (k in o) o[k] = Number(o[k]); }); return o; });
   const db = {
     ingresos_categoria: num(raw.ingresos_categoria),
     gastos_categoria:   num(raw.gastos_categoria),
@@ -487,6 +653,11 @@ function normalize(raw){
     actividad:          raw.actividad || [],
     resumen_mensual:    num(raw.resumen_mensual)
   };
+  // Entregas y reseñas (solo Olist; en la base ficticia llegan vacíos y la sección se oculta)
+  db.entMes = num(raw.entregas_mensual);
+  db.ent = Object.fromEntries(db.entMes.map(r => [r.mes, r]));
+  db.entEstado = num(raw.entregas_estado);
+  db.recompra = num(raw.recompra)[0] || null;
   db.resumen = Object.fromEntries(db.resumen_mensual.map(r => [r.mes, r]));
   // Por categoría de ingreso (filtro "Categoría"), con clave 'mes|categoria'
   // ... y por producto (opción dentro de cada categoría), con clave 'mes|producto'
@@ -504,7 +675,7 @@ function normalize(raw){
   // Productos de cada categoría, en orden alfabético (para la lista del filtro)
   db.prodCat = Object.fromEntries(db.ingresos_producto.map(r => [r.producto, r.categoria]));
   db.prodsDe = {};
-  Object.keys(db.prodCat).sort((a, b) => a.localeCompare(b, 'es')).forEach(p => (db.prodsDe[db.prodCat[p]] ||= []).push(p));
+  Object.keys(db.prodCat).forEach(p => (db.prodsDe[db.prodCat[p]] ||= []).push(p));
   db.supuestos = Object.fromEntries((raw.supuestos_gastos || []).map(r => [r.categoria, r.descripcion]));
   db.months = [...new Set([...db.ingresos_categoria, ...db.gastos_categoria].map(r => r.mes))].sort();
   db.revByMonth = sumBy(db.ingresos_categoria, 'mes', 'ingresos');
@@ -518,15 +689,13 @@ function normalize(raw){
 /* =========================================================
    3. UTILIDADES
    ========================================================= */
-const MES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-const MES_L = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 function ym(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
-function monthLabel(m, long){ const [y, mm] = m.split('-').map(Number); return long ? `${MES_L[mm-1]} ${y}` : `${MES[mm-1]} ${String(y).slice(2)}`; }
+function monthLabel(m, long){ const [y, mm] = m.split('-').map(Number); return long ? `${MONTHS[LANG].l[mm-1]} ${y}` : `${MONTHS[LANG].s[mm-1]} ${String(y).slice(2)}`; }
 function sumBy(rows, key, val){ return rows.reduce((a, r) => (a[r[key]] = (a[r[key]] || 0) + r[val], a), {}); }
 let CUR = '$';   // moneda: la define meta.moneda de la API (ej. R$ para Olist)
-const fmt = n => CUR + Math.round(n).toLocaleString('en-US');
-const fmtN = n => Math.round(n).toLocaleString('en-US');
-const fmtShort = v => CUR + (Math.abs(v) >= 1e6 ? +(v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e3 ? Math.round(v / 1e3) + 'K' : v);
+const fmt = n => CUR + Math.round(n).toLocaleString(NUMLOC());
+const fmtN = n => Math.round(n).toLocaleString(NUMLOC());
+const fmtShort = v => CUR + (Math.abs(v) >= 1e6 ? (v / 1e6).toLocaleString(NUMLOC(), { maximumFractionDigits: 1 }) + 'M' : Math.abs(v) >= 1e3 ? Math.round(v / 1e3) + 'K' : v);
 const pctChg = (a, b) => (b ? (a / b - 1) * 100 : null);
 // Escapa texto de la base antes de insertarlo como HTML (ej. comentarios de reseñas)
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -539,11 +708,11 @@ function rgba(color, a){
 }
 function relTime(ts){
   const diff = (Date.now() - new Date(ts).getTime()) / 3600e3;
-  if (diff < 1) return 'Hace unos minutos';
-  if (diff < 24) return `Hace ${Math.round(diff)} h`;
+  if (diff < 1) return t('time.min');
+  if (diff < 24) return t('time.h', { n: Math.round(diff) });
   const d = Math.round(diff / 24);
-  if (d > 30) return new Date(ts).toLocaleDateString('es-PA', { day: 'numeric', month: 'short', year: 'numeric' });
-  return d === 1 ? 'Ayer' : `Hace ${d} días`;
+  if (d > 30) return new Date(ts).toLocaleDateString(LOC[LANG].date, { day: 'numeric', month: 'short', year: 'numeric' });
+  return d === 1 ? t('time.yday') : t('time.d', { n: d });
 }
 
 const ICON = {
@@ -562,6 +731,8 @@ const ICON = {
   percent:'<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
   star:'<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>'
 };
 const svg = k => `<svg class="ico" viewBox="0 0 24 24">${ICON[k]}</svg>`;
@@ -588,24 +759,75 @@ const ACT = { venta:['cart','--teal'], pago:['dollar','--accent'], cliente:['use
    4. ESTADO Y RENDER
    ========================================================= */
 // sel: productos elegidos en el segmentador (vacío = sin filtro, como en Power BI)
-let DB, state = { mes: null, sel: new Set(), open: new Set(), q: '', range: 12, view: 'fin' }, charts = {};
+let DB, state = { page: 'dash', mes: null, sel: new Set(), open: new Set(), q: '', range: 12, view: 'fin' }, charts = {};
 
 const NAV = [
-  ['home','Inicio','top'], ['wallet','Finanzas','sec-trend'], ['cart','Categorías','sec-cat'],
-  ['pie','Gastos','sec-exp'], ['chart','Productos','sec-top'], ['star','Actividad','sec-act']
+  ['home','nav.home','top'], ['wallet','nav.fin','sec-trend'], ['cart','nav.cat','sec-cat'],
+  ['pie','nav.exp','sec-exp'], ['chart','nav.prod','sec-top'], ['star','nav.act','sec-act'],
+  ['truck','nav.ent','sec-cx'], ['trend','nav.ins','sec-ins'], ['info','nav.about','about']
 ];
-const BNAV = [['home','Inicio','top'], ['wallet','Finanzas','sec-trend'], ['cart','Categorías','sec-cat'], ['pie','Gastos','sec-exp']];
+const BNAV = [['home','nav.home','top'], ['wallet','nav.fin','sec-trend'], ['cart','nav.cat','sec-cat'], ['truck','nav.ent','sec-cx'], ['info','nav.about','about']];
+let navActive = 'top';
 
 function buildNav(){
-  document.getElementById('sideNav').innerHTML = NAV.map(([i, l, t], n) =>
-    `<button class="nav-item${n === 0 ? ' active' : ''}" data-t="${t || ''}">${svg(i)}${l}</button>`).join('');
-  document.getElementById('bottomNav').innerHTML = BNAV.map(([i, l, t], n) =>
-    `<button class="bn${n === 0 ? ' active' : ''}" data-t="${t}">${svg(i)}${l}</button>`).join('');
-  document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {
-    const t = b.dataset.t; if (!t) return;
-    b.parentElement.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b));
-    document.getElementById(t).scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }));
+  document.getElementById('sideNav').innerHTML = NAV.map(([i, l, k]) =>
+    `<button class="nav-item${k === navActive ? ' active' : ''}" data-t="${k}">${svg(i)}${t(l)}</button>`).join('');
+  document.getElementById('bottomNav').innerHTML = BNAV.map(([i, l, k]) =>
+    `<button class="bn${k === navActive ? ' active' : ''}" data-t="${k}">${svg(i)}${t(l)}</button>`).join('');
+  document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => go(b.dataset.t)));
+  if (DB) renderCX(DB.months.indexOf(state.mes));   // vuelve a ocultar "Entregas" si no hay datos
+}
+
+// Cambia entre el dashboard y la página "Acerca de"
+function showPage(p){
+  state.page = p;
+  const about = p === 'about';
+  document.getElementById('dashView').hidden = about;
+  document.getElementById('aboutView').hidden = !about;
+  document.getElementById('dashCtl').hidden = about;
+  document.getElementById('subDash').hidden = about;
+  document.getElementById('subAbout').hidden = !about;
+  document.getElementById('eyebrow').textContent = about ? t('ab.eyebrow') : t('eyebrow');
+  document.getElementById('pageTitle').textContent = about ? t('nav.about') : 'Executive Dashboard';
+  try { history.replaceState(null, '', about ? '#about' : location.pathname + location.search); } catch (e) {}
+}
+function go(target){
+  if (!target) return;
+  const prev = state.page;
+  navActive = target;
+  showPage(target === 'about' ? 'about' : 'dash');
+  if (target === 'about' || prev !== state.page) window.scrollTo(0, 0);
+  if (target !== 'about') {
+    if (DB) render();   // los gráficos no se dibujan mientras la vista está oculta
+    const el = document.getElementById(target);
+    el && !el.hidden && el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x.dataset.t === target));
+}
+
+// Textos estáticos del HTML (data-i18n*) y la tarjeta de autoría
+function applyStatic(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(e => { e.innerHTML = t(e.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-title]').forEach(e => { e.title = t(e.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
+  document.querySelectorAll('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+  document.getElementById('abAvatar').textContent = ABOUT.initials;
+  document.getElementById('abName').textContent = ABOUT.name;
+  const link = (href, label, cls = '') => href ? `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>` : '';
+  document.getElementById('abLinks').innerHTML =
+    link(ABOUT.repo, t('ab.link.repo'), 'primary') + link(ABOUT.github, t('ab.link.profile')) +
+    link(ABOUT.linkedin, t('ab.link.linkedin')) + link(ABOUT.email && 'mailto:' + ABOUT.email, t('ab.link.email'));
+}
+
+function setLang(l){
+  if (!LANGS.includes(l) || l === LANG) return;
+  LANG = l;
+  try { localStorage.setItem('exec-lang', l); } catch (e) {}
+  applyStatic(); buildNav(); showPage(state.page);
+  if (DB) { renderChrome(); renderSlicer(); render(); }
 }
 
 function spark(vals, colorVar){
@@ -634,8 +856,8 @@ function unidades(){
 }
 // Texto del filtro activo, ej. 'Tecnología, Juguetes' o 'Tecnología y 3 más'
 function filtroLabel(){
-  const n = unidades().map(u => u.prod || u.cat);
-  return n.length <= 2 ? n.join(', ') : `${n[0]} y ${n.length - 1} más`;
+  const n = unidades().map(u => nm(u.prod || u.cat));
+  return n.length <= 2 ? n.join(', ') : t('sl.more', { a: n[0], n: n.length - 1 });
 }
 
 const prorate = (total, part, whole) => (whole ? (total || 0) * part / whole : 0);
@@ -665,6 +887,12 @@ function serieDe({ cat: c, prod: p }){
   };
 }
 
+// Razón de dos campos de entregas_mensual en un mes (inv = 100 - %); 0 si no hay datos
+function entPct(m, a, b, inv){
+  const r = DB.ent[m]; if (!r || !r[b]) return 0;
+  return inv ? 100 * (1 - r[a] / r[b]) : r[a] / r[b];
+}
+
 function renderKPIs(idx){
   const M = DB.months, mes = M[idx], prev = M[idx - 1];
   const { ing, gas, cli, aprox } = metrics();
@@ -672,19 +900,24 @@ function renderKPIs(idx){
   const tic = m => (cli(m) ? ing(m) / cli(m) : 0);
   const modelado = !!(META && META.gastos_modelados);
   const prorrateo = filtroActivo() && (DB.expProrrateo || (DB.expProdProrrateo && unidades().some(u => u.prod)));
-  const tag = modelado ? ['Modelado', 'Olist no publica costos: estimado con supuestos']
-            : prorrateo ? ['Prorrateado', 'Gastos repartidos según la participación de la categoría en los ingresos'] : null;
+  const tag = modelado ? [t('modeled'), t('tag.model.title')]
+            : prorrateo ? [t('tag.prorated'), t('tag.prorated.title')] : null;
   const defs = [
-    { label:'Ingresos totales',   icon:'dollar',  c:'--accent', f:ing, show:fmt, goodUp:true },
+    { label:t('k.rev'),   icon:'dollar',  c:'--accent', f:ing, show:fmt, goodUp:true },
     ...(DB.resumen_mensual.length ? [
-      { label:'Clientes únicos',    icon:'user', c:'--amber', f:cli, show:fmtN, goodUp:true, aprox },
-      { label:'Ticket por cliente', icon:'cart', c:'--slate', f:tic, show:fmt,  goodUp:true, aprox }
+      { label:t('k.cust'),    icon:'user', c:'--amber', f:cli, show:fmtN, goodUp:true, aprox },
+      { label:t('k.ticket'), icon:'cart', c:'--slate', f:tic, show:fmt,  goodUp:true, aprox }
     ] : []),
-    { label:'Gastos totales',     icon:'receipt', c:'--rose',   f:gas, show:fmt, goodUp:false, model:true },
-    { label:'Utilidad neta',      icon:'trend',   c:'--teal',   f:uti, show:fmt, goodUp:true, model:true },
-    { label:'Margen de utilidad', icon:'percent', c:'--violet', f:mar, show:v => v.toFixed(1) + '%', goodUp:true, pp:true, model:true }
+    { label:t('k.exp'),     icon:'receipt', c:'--rose',   f:gas, show:fmt, goodUp:false, model:true },
+    { label:t('k.profit'),      icon:'trend',   c:'--teal',   f:uti, show:fmt, goodUp:true, model:true },
+    { label:t('k.margin'), icon:'percent', c:'--violet', f:mar, show:v => nf(v, 1) + '%', goodUp:true, pp:true, model:true },
+    ...(DB.entMes.length ? [
+      { label:t('k.ontime'),   icon:'truck', c:'--teal',  f:m => entPct(m, 'tardias', 'entregados', true), show:v => nf(v, 1) + '%', goodUp:true, pp:true, real:true },
+      { label:t('k.rating'),  icon:'star',  c:'--amber', f:m => entPct(m, 'estrellas', 'resenas'),         show:v => nf(v, 2) + ' ★', goodUp:true, real:true },
+      { label:t('k.days'),     icon:'home',  c:'--slate', f:m => entPct(m, 'dias_total', 'entregados'),     show:v => nf(v, 1), goodUp:false, real:true }
+    ] : [])
   ];
-  document.getElementById('kpis').classList.toggle('six', defs.length === 6);
+
   const hist = M.slice(Math.max(0, idx - 6), idx + 1);
   // El mes anterior capta la tendencia; el año anterior aísla la estacionalidad (ej. Black Friday)
   const ago = DB.months.includes(yearAgo(mes)) ? yearAgo(mes) : null;
@@ -692,20 +925,28 @@ function renderKPIs(idx){
     const d = !base ? null : k.pp ? cur - k.f(base) : pctChg(cur, k.f(base));
     if (d === null) return '<span class="delta flat">—</span>';
     const good = (d >= 0) === k.goodUp;
-    return `<span class="delta ${good ? 'good' : 'bad'}">${d >= 0 ? '↑' : '↓'} ${Math.abs(d).toFixed(1)}${k.pp ? ' pp' : '%'}</span>`;
+    return `<span class="delta ${good ? 'good' : 'bad'}">${d >= 0 ? '↑' : '↓'} ${nf(Math.abs(d), 1)}${k.pp ? ' pp' : '%'}</span>`;
   };
-  document.getElementById('kpis').innerHTML = defs.map(k => {
+  const cards = defs.map(k => {
     const cur = k.f(mes);
     return `<div class="card kpi">
-      <div class="kpi-top"><span class="kpi-ico" style="--c:var(${k.c})">${svg(k.icon)}</span>${k.label}${k.model && tag ? `<span class="tag" title="${tag[1]}">${tag[0]}</span>` : ''}${k.aprox ? '<span class="tag" title="Suma de varias categorías o productos: un cliente que compró en más de uno se cuenta más de una vez">≈ Aprox.</span>' : ''}</div>
+      <div class="kpi-top"><span class="kpi-ico" style="--c:var(${k.c})">${svg(k.icon)}</span>${k.label}${k.model && tag ? `<span class="tag" title="${tag[1]}">${tag[0]}</span>` : ''}${k.real && filtroActivo() ? `<span class="tag" title="${esc(t('tag.allcats.title'))}">${t('tag.allcats')}</span>` : ''}${k.aprox ? `<span class="tag" title="${esc(t('tag.approx.title'))}">${t('tag.approx')}</span>` : ''}</div>
       <div class="kpi-value">${k.show(cur)}</div>
       <div class="kpi-foot"><div class="deltas">
-        <div>${delta(k, cur, prev)}<span class="vs">vs. mes ant.</span></div>
-        <div>${delta(k, cur, ago)}<span class="vs">vs. año ant.</span></div>
+        <div>${delta(k, cur, prev)}<span class="vs">${t('vs.prev')}</span></div>
+        <div>${delta(k, cur, ago)}<span class="vs">${t('vs.year')}</span></div>
       </div>${spark(hist.map(k.f), k.c)}</div>
     </div>`;
   }).join('');
+  // Cinta continua de derecha a izquierda: el contenido va dos veces y se desplaza -50%.
+  // El progreso se conserva entre renders (cambio de mes, tema, refresco) con un delay negativo.
+  const dur = defs.length * 7;
+  const kp = document.getElementById('kpis');
+  kp.classList.add('ticker');
+  kp.innerHTML = `<div class="ticker-track" style="animation-duration:${dur}s;animation-delay:-${((performance.now() - TICK_T0) / 1000) % dur}s">
+    <div class="ticker-group">${cards}</div><div class="ticker-group" aria-hidden="true">${cards}</div></div>`;
 }
+const TICK_T0 = performance.now();
 
 function renderTrend(idx){
   const months = DB.months.slice(Math.max(0, idx - state.range + 1), idx + 1);
@@ -713,11 +954,11 @@ function renderTrend(idx){
   const view = DB.resumen_mensual.length ? state.view : 'fin';
   document.getElementById('viewSeg').hidden = !DB.resumen_mensual.length;
   document.querySelectorAll('#viewSeg button').forEach(x => x.classList.toggle('on', x.dataset.v === view));
-  document.getElementById('trendTitle').textContent = view === 'cli' ? 'Ingresos y clientes' : 'Ingresos vs. Gastos';
+  document.getElementById('trendTitle').textContent = view === 'cli' ? t('trend.revcust') : t('trend.revexp');
   document.getElementById('trendMeta').textContent = filtroActivo() ? '· ' + filtroLabel() : '';
-  const second = view === 'cli' ? ['Clientes', '--amber'] : ['Gastos', '--violet'];
+  const second = view === 'cli' ? [t('customers'), '--amber'] : [t('expenses'), '--violet'];
   document.getElementById('trendLegend').innerHTML =
-    `<span><i style="--c:var(--accent)"></i>Ingresos</span><span><i style="--c:var(${second[1]})"></i>${second[0]}</span>`;
+    `<span><i style="--c:var(--accent)"></i>${t('revenue')}</span><span><i style="--c:var(${second[1]})"></i>${second[0]}</span>`;
   if (!window.Chart) return;
   charts.trend && charts.trend.destroy();
   const accent = cssVar('--accent'), violet = cssVar('--violet'), amber = cssVar('--amber'), muted = cssVar('--faint'), grid = cssVar('--border');
@@ -730,10 +971,10 @@ function renderTrend(idx){
   charts.trend = new Chart(document.getElementById('trendChart'), {
     type: 'line',
     data: { labels: months.map(m => monthLabel(m)), datasets: [
-      ds('Ingresos', months.map(ing), accent),
+      ds(t('revenue'), months.map(ing), accent),
       view === 'cli'
-        ? { ...ds('Clientes', months.map(cli), amber), fill: false, yAxisID: 'y1' }
-        : ds('Gastos', months.map(gas), violet)
+        ? { ...ds(t('customers'), months.map(cli), amber), fill: false, yAxisID: 'y1' }
+        : ds(t('expenses'), months.map(gas), violet)
     ]},
     options: {
       responsive: true, maintainAspectRatio: false,
@@ -753,11 +994,11 @@ function renderCategories(mes){
   const rows = DB.ingresos_categoria.filter(r => r.mes === mes).sort((a, b) => b.ingresos - a.ingresos);
   const total = rows.reduce((s, r) => s + r.ingresos, 0), max = Math.max(...rows.map(r => r.ingresos), 1);
   document.getElementById('catList').innerHTML =
-    `<div class="cat-row head"><span>Categoría</span><span></span><span class="r">Ingresos</span><span class="r">%</span></div>` +
+    `<div class="cat-row head"><span>${t('th.cat')}</span><span></span><span class="r">${t('revenue')}</span><span class="r">%</span></div>` +
     rows.map((r, i) => `<div class="cat-row${filtroActivo() ? ((DB.prodsDe[r.categoria] || []).some(p => state.sel.has(p)) ? ' sel' : ' dim') : ''}">
-      <span>${esc(r.categoria)}</span>
+      <span>${esc(nm(r.categoria))}</span>
       <div class="bar"><span style="--c:var(${colorOf(CAT_COLORS, r.categoria, DB.catOrder)});width:${(r.ingresos / max * 100).toFixed(1)}%"></span></div>
-      <span class="r">${fmt(r.ingresos)}</span><span class="pct">${(r.ingresos / total * 100).toFixed(1)}%</span></div>`).join('');
+      <span class="r">${fmt(r.ingresos)}</span><span class="pct">${nf(r.ingresos / total * 100, 1)}%</span></div>`).join('');
   document.getElementById('catTotal').textContent = fmt(total);
   document.getElementById('catMeta').textContent = monthLabel(mes, true);
 }
@@ -771,13 +1012,13 @@ function renderExpenses(mes){
   document.getElementById('expNote').hidden = !modelado;
   document.getElementById('donutTotal').textContent = fmt(total);
   document.getElementById('expLegend').innerHTML = rows.map((r, i) => `<div class="leg-row">
-    <i style="--c:var(${colors[i]})"></i><span class="name" title="${esc(DB.supuestos[r.categoria])}">${esc(r.categoria)}${modelado && DB.supuestos[r.categoria] ? `<small>${esc(DB.supuestos[r.categoria])}</small>` : ''}</span>
-    <span class="p">${(r.gastos / total * 100).toFixed(1)}%</span><span class="r">${fmt(r.gastos)}</span></div>`).join('');
+    <i style="--c:var(${colors[i]})"></i><span class="name" title="${esc(nm(DB.supuestos[r.categoria]))}">${esc(nm(r.categoria))}${modelado && DB.supuestos[r.categoria] ? `<small>${esc(nm(DB.supuestos[r.categoria]))}</small>` : ''}</span>
+    <span class="p">${nf(r.gastos / total * 100, 1)}%</span><span class="r">${fmt(r.gastos)}</span></div>`).join('');
   if (!window.Chart) return;
   charts.donut && charts.donut.destroy();
   charts.donut = new Chart(document.getElementById('donutChart'), {
     type: 'doughnut',
-    data: { labels: rows.map(r => r.categoria), datasets: [{ data: rows.map(r => r.gastos), backgroundColor: colors.map(cssVar), borderColor: cssVar('--surface'), borderWidth: 3, hoverOffset: 4 }] },
+    data: { labels: rows.map(r => nm(r.categoria)), datasets: [{ data: rows.map(r => r.gastos), backgroundColor: colors.map(cssVar), borderColor: cssVar('--surface'), borderWidth: 3, hoverOffset: 4 }] },
     options: { cutout: '74%', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.label}: ${fmt(c.parsed)}` } } } }
   });
 }
@@ -789,9 +1030,20 @@ function renderTop(mes, prev){
   const prevMap = prev ? sumBy(DB.ingresos_producto.filter(r => r.mes === prev), 'producto', 'ingresos') : {};
   document.getElementById('topBody').innerHTML = cur.map((r, i) => {
     const d = pctChg(r.ingresos, prevMap[r.producto]);
-    const chg = d === null ? '<span class="chg">—</span>' : `<span class="chg ${d >= 0 ? 'good' : 'bad'}">${d >= 0 ? '↑' : '↓'} ${Math.abs(d).toFixed(1)}%</span>`;
-    return `<tr><td class="name"><span class="rank">${i + 1}</span>${esc(r.producto)}<span class="sub-cat">${esc(r.categoria)}</span></td><td class="r">${fmt(r.ingresos)}</td><td class="r">${chg}</td></tr>`;
+    const chg = d === null ? '<span class="chg">—</span>' : `<span class="chg ${d >= 0 ? 'good' : 'bad'}">${d >= 0 ? '↑' : '↓'} ${nf(Math.abs(d), 1)}%</span>`;
+    return `<tr><td class="name"><span class="rank">${i + 1}</span>${esc(nm(r.producto))}<span class="sub-cat">${esc(nm(r.categoria))}</span></td><td class="r">${fmt(r.ingresos)}</td><td class="r">${chg}</td></tr>`;
   }).join('');
+}
+
+// Títulos y detalles de la actividad llegan en español desde la base: se traducen los patrones conocidos
+function actTitle(x){
+  if (x === 'Nueva venta registrada') return t('act.sale');
+  const m = /^Reseña de (\d) estrellas?$/.exec(x);
+  return m ? (m[1] === '1' ? t('act.rev1') : t('act.revN', { n: m[1] })) : x;
+}
+function actDetail(r){
+  const i = r.tipo === 'venta' ? 1 : r.tipo === 'resena' ? 0 : -1;
+  return String(r.detalle ?? '').split(' · ').map((p, k) => k === i ? nm(p) : p).join(' · ');
 }
 
 function renderActivity(){
@@ -799,8 +1051,82 @@ function renderActivity(){
   document.getElementById('actList').innerHTML = rows.map(r => {
     const [icon, c] = ACT[r.tipo] || ['file', '--slate'];
     return `<div class="act"><span class="act-ico" style="--c:var(${c})">${svg(icon)}</span>
-      <div><b>${esc(r.titulo)}</b><span>${esc(r.detalle)}</span><time datetime="${esc(r.ts)}">${relTime(r.ts)}</time></div></div>`;
+      <div><b>${esc(actTitle(r.titulo))}</b><span>${esc(actDetail(r))}</span><time datetime="${esc(r.ts)}">${relTime(r.ts)}</time></div></div>`;
   }).join('');
+}
+
+/* =========================================================
+   ENTREGAS, SATISFACCIÓN E INSIGHTS (datos reales de pedidos)
+   ========================================================= */
+function renderCX(idx){
+  const has = DB.entMes.length > 0;
+  ['sec-cx', 'sec-ins'].forEach(id => { document.getElementById(id).hidden = !has; });
+  document.querySelectorAll('[data-t="sec-cx"],[data-t="sec-ins"]').forEach(b => { b.style.display = has ? '' : 'none'; });
+  if (!has) return;
+
+  document.getElementById('cxLegend').innerHTML =
+    `<span><i style="--c:var(--rose)"></i>${t('cx.late')}</span><span><i style="--c:var(--teal)"></i>${t('cx.rating')}</span>`;
+  if (window.Chart) {
+    charts.cx && charts.cx.destroy();
+    const months = DB.months.slice(Math.max(0, idx - state.range + 1), idx + 1);
+    const rose = cssVar('--rose'), teal = cssVar('--teal'), muted = cssVar('--faint'), grid = cssVar('--border');
+    const font = { family: 'Inter', size: 11 };
+    charts.cx = new Chart(document.getElementById('cxChart'), {
+      type: 'line',
+      data: { labels: months.map(m => monthLabel(m)), datasets: [
+        { label: t('cx.late'), data: months.map(m => 100 - entPct(m, 'tardias', 'entregados', true)), borderColor: rose, backgroundColor: rose, tension: .35, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4 },
+        { label: t('cx.rating'), data: months.map(m => entPct(m, 'estrellas', 'resenas')), borderColor: teal, backgroundColor: teal, tension: .35, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, yAxisID: 'y1' }
+      ]},
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false }, tooltip: { padding: 10, boxPadding: 4, callbacks: { label: c => c.dataset.yAxisID === 'y1' ? ` ${t('cx.rating')}: ${nf(c.parsed.y, 2)} ★` : ` ${t('cx.late')}: ${nf(c.parsed.y, 1)}%` } } },
+        scales: {
+          x: { grid: { display: false }, border: { display: false }, ticks: { color: muted, maxRotation: 0, autoSkip: true, maxTicksLimit: innerWidth < 760 ? 6 : 12, font } },
+          y: { beginAtZero: true, grid: { color: grid }, border: { display: false }, ticks: { color: muted, maxTicksLimit: 5, font, callback: v => v + '%' } },
+          y1: { position: 'right', min: 1, max: 5, grid: { display: false }, border: { display: false }, ticks: { color: muted, stepSize: 1, font } }
+        }
+      }
+    });
+  }
+
+  const totIng = DB.entEstado.reduce((a, r) => a + r.ingresos, 0);
+  document.getElementById('cxStates').innerHTML = DB.entEstado.slice(0, 8).map(r => {
+    const late = r.entregados ? 100 * r.tardias / r.entregados : 0;
+    return `<tr><td class="name">${esc(r.estado)}</td><td class="r">${nf(100 * r.ingresos / totIng, 1)}%</td>
+      <td class="r"><span class="chg ${late >= 12 ? 'bad' : ''}">${nf(late, 1)}%</span></td><td class="r">${nf(r.dias_prom || 0, 1)}</td></tr>`;
+  }).join('');
+
+  document.getElementById('insList').innerHTML = insights().map(i =>
+    `<div class="ins-item"><b>${i.t}</b><p>${i.p}</p><span class="act-next">${i.a}</span></div>`).join('');
+}
+
+// Hallazgos calculados con los datos del periodo completo (mismos números que analysis/eda_olist.ipynb)
+function insights(){
+  const S = k => DB.entMes.reduce((a, r) => a + r[k], 0);
+  const pc = (a, b) => (b ? 100 * a / b : 0);
+  const out = [];
+  const ent = S('entregados'), tard = S('tardias'), res = S('resenas'), resT = S('resenas_tarde');
+  if (ent && res && resT) {
+    const calT = S('estrellas_tarde') / resT, calOk = (S('estrellas') - S('estrellas_tarde')) / (res - resT);
+    out.push({ t: t('i1.t'), a: t('i1.a'),
+      p: t('i1.p', { late: nf(pc(tard, ent), 1), calT: nf(calT, 2), calOk: nf(calOk, 2), neg: nf(pc(S('negativas_tarde'), S('negativas')), 0) }) });
+  }
+  const est = DB.entEstado.filter(r => r.entregados >= 300).map(r => ({ e: r.estado, l: pc(r.tardias, r.entregados) })).sort((a, b) => b.l - a.l).slice(0, 3);
+  const meses = DB.entMes.filter(r => r.entregados >= 1000).map(r => ({ m: r.mes, l: pc(r.tardias, r.entregados) })).sort((a, b) => b.l - a.l);
+  if (est.length && meses.length) out.push({ t: t('i2.t'), a: t('i2.a'),
+    p: t('i2.p', { states: est.map(x => `${esc(x.e)} (${nf(x.l, 0)}%)`).join(', '), month: monthLabel(meses[0].m, true), pct: nf(meses[0].l, 0) }) });
+  if (DB.recompra && DB.recompra.clientes) {
+    const rc = pc(DB.recompra.recompradores, DB.recompra.clientes);
+    out.push({ t: t('i3.t'), a: t('i3.a'), p: t('i3.p', { rc: nf(rc, 1), n: fmtN(DB.recompra.clientes) }) });
+  }
+  const tot = DB.entEstado.reduce((a, r) => a + r.ingresos, 0);
+  if (tot && DB.entEstado.length >= 3) {
+    const top3 = DB.entEstado.slice(0, 3).reduce((a, r) => a + r.ingresos, 0);
+    out.push({ t: t('i4.t'), a: t('i4.a'),
+      p: t('i4.p', { s: esc(DB.entEstado[0].estado), a: nf(pc(DB.entEstado[0].ingresos, tot), 0), b: nf(pc(top3, tot), 0) }) });
+  }
+  return out;
 }
 
 /* =========================================================
@@ -818,25 +1144,26 @@ function renderSlicer(){
     return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
   };
   const total = Object.keys(DB.prodCat).length, n = state.sel.size;
-  let html = q ? '' : `<label class="sl-row sl-all"><input type="checkbox" data-all ${n === total ? 'checked' : ''} data-ind="${n > 0 && n < total ? 1 : 0}"><span>Seleccionar todo</span></label>`;
-  [...DB.catOrder].sort((a, b) => a.localeCompare(b, 'es')).forEach(c => {
-    const ps = DB.prodsDe[c] || [];
+  let html = q ? '' : `<label class="sl-row sl-all"><input type="checkbox" data-all ${n === total ? 'checked' : ''} data-ind="${n > 0 && n < total ? 1 : 0}"><span>${t('sl.selall')}</span></label>`;
+  const byName = (a, b) => nm(a).localeCompare(nm(b), LOC[LANG].date);
+  [...DB.catOrder].sort(byName).forEach(c => {
+    const ps = (DB.prodsDe[c] || []).slice().sort(byName);
     // Si coincide la categoría se muestran todos sus productos; si no, solo los que coinciden
-    const visibles = match(c) ? ps : ps.filter(match);
+    const visibles = match(nm(c)) ? ps : ps.filter(p => match(nm(p)));
     if (!visibles.length) return;
     const k = ps.filter(p => state.sel.has(p)).length, open = !!q || state.open.has(c);
     html += `<div class="sl-row sl-cat">
-      <button type="button" class="sl-caret" data-toggle="${esc(c)}" aria-expanded="${open}" aria-label="${open ? 'Contraer' : 'Expandir'} ${esc(c)}">${CARET}</button>
-      <label><input type="checkbox" data-cat="${esc(c)}" ${k === ps.length ? 'checked' : ''} data-ind="${k > 0 && k < ps.length ? 1 : 0}"><span>${hl(c)}</span></label>
+      <button type="button" class="sl-caret" data-toggle="${esc(c)}" aria-expanded="${open}" aria-label="${open ? t('sl.collapse') : t('sl.expand')} ${esc(nm(c))}">${CARET}</button>
+      <label><input type="checkbox" data-cat="${esc(c)}" ${k === ps.length ? 'checked' : ''} data-ind="${k > 0 && k < ps.length ? 1 : 0}"><span>${hl(nm(c))}</span></label>
       <span class="sl-n">${k ? k + '/' : ''}${ps.length}</span></div>`;
     if (open) html += visibles.map(p =>
-      `<label class="sl-row sl-prod"><input type="checkbox" data-prod="${esc(p)}" ${state.sel.has(p) ? 'checked' : ''}><span>${hl(p)}</span></label>`).join('');
+      `<label class="sl-row sl-prod"><input type="checkbox" data-prod="${esc(p)}" ${state.sel.has(p) ? 'checked' : ''}><span>${hl(nm(p))}</span></label>`).join('');
   });
   const list = document.getElementById('slicerList');
-  list.innerHTML = html || `<p class="sl-empty">Sin resultados para “${esc(state.q.trim())}”.</p>`;
+  list.innerHTML = html || `<p class="sl-empty">${esc(t('sl.none', { q: state.q.trim() }))}</p>`;
   list.querySelectorAll('[data-ind="1"]').forEach(i => { i.indeterminate = true; });
-  document.getElementById('slicerLabel').textContent = filtroActivo() ? filtroLabel() : 'Todas las categorías';
-  document.getElementById('slicerCount').textContent = filtroActivo() ? `${n} de ${total} productos` : 'Sin filtro · todos los productos';
+  document.getElementById('slicerLabel').textContent = filtroActivo() ? filtroLabel() : t('sl.all');
+  document.getElementById('slicerCount').textContent = filtroActivo() ? t('sl.count', { n, total }) : t('sl.nofilter');
 }
 
 function initSlicer(){
@@ -879,8 +1206,9 @@ function render(){
   const last = new Date(y, m, 0).getDate();
   const enCurso = mes === ym(new Date());
   const hasta = enCurso ? new Date().getDate() : last;
-  document.getElementById('periodLabel').textContent = `1 ${MES[m-1].toLowerCase()} – ${hasta} ${MES[m-1].toLowerCase()} ${y}${enCurso ? ' (en curso)' : ''}`;
-  renderKPIs(idx); renderTrend(idx); renderCategories(mes); renderExpenses(mes); renderTop(mes, prev); renderActivity();
+  const mn = MONTHS[LANG].s[m-1].toLowerCase();
+  document.getElementById('periodLabel').textContent = `1 ${mn} – ${hasta} ${mn} ${y}${enCurso ? t('period.cur') : ''}`;
+  renderKPIs(idx); renderTrend(idx); renderCategories(mes); renderExpenses(mes); renderTop(mes, prev); renderActivity(); renderCX(idx);
 }
 
 /* =========================================================
@@ -908,34 +1236,42 @@ function defaultMonth(){
   return M[M.length - 1] === cur && M.length > 1 ? M[M.length - 2] : M[M.length - 1];
 }
 
-async function refresh(){
-  let note = '';
-  try { DB = normalize(await loadDB()); }
-  catch (e) {
-    console.warn('No se pudo conectar a la base de datos, usando datos demo:', e);
-    CONFIG.source = 'mock'; note = ' (sin conexión a la base)';
-    const mock = buildMockDB(); META = mock.meta;
-    DB = normalize(mock);
-  }
-  const live = CONFIG.source === 'api';
-  const label = live ? (META && META.label) || 'Base de datos' : 'Datos demo · ' + META.label + note;
+let CHROME = { live: false, offline: false, updated: new Date() };
+
+// Textos de la barra lateral, encabezado, pie y selector de mes (dependen del idioma y de la fuente)
+function renderChrome(){
+  const { live, offline, updated } = CHROME;
+  const src = nm((META && META.label) || '');
+  const label = live ? src || t('db.default') : t('src.demo', { l: src, n: offline ? t('src.nodb') : '' });
   document.getElementById('srcDot').classList.toggle('live', live);
-  document.getElementById('srcLabel').textContent = live ? 'Conectado · ' + label : label;
-  document.getElementById('footSrc').textContent = 'Fuente: ' + (live ? label : 'datos ficticios en el navegador' + note) +
+  document.getElementById('srcLabel').textContent = live ? t('src.conn', { l: label }) : label;
+  document.getElementById('footSrc').textContent = t('foot.src', { s: live ? label : t('foot.mock') + (offline ? t('src.nodb') : '') }) +
     (META && META.atribucion ? ' · ' + META.atribucion : '');
-  document.getElementById('footTime').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-PA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  document.getElementById('footTime').textContent = t('foot.upd', { t: updated.toLocaleTimeString(LOC[LANG].date, { hour: '2-digit', minute: '2-digit', second: '2-digit' }) });
   document.getElementById('simBtn').hidden = !live || !!(META && META.readonly);
   CUR = (META && META.moneda) || '$';
   const empresa = (META && META.empresa) || 'Olist Store';
-  document.getElementById('subLabel').textContent = META && META.gastos_modelados ? 'Ventas del marketplace en Brasil' : 'Rendimiento de la empresa';
+  document.getElementById('subLabel').textContent = META && META.gastos_modelados ? t('sub.olist') : t('sub.corp');
   document.querySelectorAll('.brand').forEach(b => { b.lastChild.textContent = empresa; b.querySelector('.logo').textContent = empresa[0]; });
   document.title = 'Executive Dashboard · ' + empresa;
-
   const sel = document.getElementById('monthSel');
-  const keep = state.mes && DB.months.includes(state.mes) ? state.mes : defaultMonth();
   sel.innerHTML = [...DB.months].reverse().map(m =>
-    `<option value="${m}">${monthLabel(m, true)}${m === ym(new Date()) ? ' (en curso)' : ''}</option>`).join('');
-  state.mes = keep; sel.value = keep;
+    `<option value="${m}">${monthLabel(m, true)}${m === ym(new Date()) ? t('period.cur') : ''}</option>`).join('');
+  sel.value = state.mes;
+}
+
+async function refresh(){
+  let note = false;
+  try { DB = normalize(await loadDB()); }
+  catch (e) {
+    console.warn('No se pudo conectar a la base de datos, usando datos demo:', e);
+    CONFIG.source = 'mock'; note = true;
+    const mock = buildMockDB(); META = mock.meta;
+    DB = normalize(mock);
+  }
+  CHROME = { live: CONFIG.source === 'api', offline: note, updated: new Date() };
+  state.mes = state.mes && DB.months.includes(state.mes) ? state.mes : defaultMonth();
+  renderChrome();
 
   // Conserva la selección del segmentador entre refrescos (solo productos que siguen existiendo)
   state.sel = new Set([...state.sel].filter(p => p in DB.prodCat));
@@ -944,7 +1280,10 @@ async function refresh(){
 }
 
 (async function init(){
-  initTheme(); buildNav();
+  initTheme(); applyStatic(); buildNav();
+  document.querySelectorAll('#langSeg button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+  if (location.hash === '#about') go('about');
+  document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); go(a.dataset.go); } });
   const sel = document.getElementById('monthSel');
   sel.addEventListener('change', () => { state.mes = sel.value; render(); });
   initSlicer();
@@ -954,15 +1293,15 @@ async function refresh(){
 
   const simBtn = document.getElementById('simBtn');
   simBtn.addEventListener('click', async () => {
-    simBtn.disabled = true; simBtn.textContent = 'Registrando…';
+    simBtn.disabled = true; simBtn.textContent = t('sim.busy');
     try {
       const r = await fetch(CONFIG.apiUrl.replace(/dashboard$/, 'simular-venta'), { method: 'POST' });
       if (!r.ok) throw new Error('API ' + r.status);
       state.mes = ym(new Date());          // muestra el mes en curso, donde cayó la venta
       await refresh();
-      simBtn.textContent = '✓ Venta registrada';
-    } catch (e) { console.error(e); simBtn.textContent = 'Error al registrar'; }
-    setTimeout(() => { simBtn.disabled = false; simBtn.textContent = '+ Simular venta'; }, 1600);
+      simBtn.textContent = t('sim.ok');
+    } catch (e) { console.error(e); simBtn.textContent = t('sim.err'); }
+    setTimeout(() => { simBtn.disabled = false; simBtn.textContent = t('sim'); }, 1600);
   });
 
   document.querySelectorAll('#rangeSeg button').forEach(b => b.addEventListener('click', () => {
