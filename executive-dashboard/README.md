@@ -1,6 +1,6 @@
 # Executive Dashboard
 
-Dashboard ejecutivo minimalista en un solo `.html` (web + móvil, modo claro/oscuro), alimentado por SQL. Funciona con datos reales de e-commerce (Olist) o con una base ficticia, sobre SQLite o PostgreSQL.
+Dashboard ejecutivo minimalista en un solo `.html` (web + móvil, modo claro/oscuro, español · inglés · portugués), alimentado por SQL. Funciona con datos reales de e-commerce (Olist) o con una base ficticia, sobre SQLite o PostgreSQL.
 
 ## Requisitos
 
@@ -16,10 +16,17 @@ python server.py --dataset demo
 
 Abre **http://localhost:8000**. La primera vez se crea `data/exec_dash.db` (SQLite) con 24 meses de datos ficticios y el dashboard se conecta a la base de forma automática. En la barra lateral aparece *Conectado · SQLite*.
 
+- Los KPIs se desplazan en una **cinta continua** (de derecha a izquierda); se detiene al pasar el cursor y, si el sistema pide reducir el movimiento, queda como fila con scroll.
 - **+ Simular venta** (en *Actividad reciente*) inserta una venta real en la base. Los KPIs y la actividad se actualizan al instante.
 - El dashboard se refresca solo cada 60 segundos.
 - `python server.py --dataset demo --reset` regenera la base ficticia desde cero.
 - `python server.py` abre Olist por defecto (ver abajo). Mientras no exista `data/olist.db`, el dashboard muestra una muestra con forma de Olist marcada como *Datos demo*.
+
+### Idiomas y página «Acerca de»
+
+- El dashboard está en **español, inglés y portugués** (ES · EN · PT, arriba a la derecha). Por defecto usa el idioma del navegador y recuerda tu elección; `?lang=pt` lo fuerza. Cambian textos, meses, formato de números (`1.234,5` en portugués) y los nombres de categorías y supuestos. Los nombres de productos de Olist sin traducción en `NAMES` y los comentarios de reseñas se muestran tal cual vienen de la base.
+- **Acerca de / About Us / Sobre nós** (barra lateral, o `#about`): propósito del proyecto, proceso de punta a punta, herramientas, transparencia de datos y el aviso de que es una **demostración profesional sin fines de lucro**, sin afiliación con Olist. Edita el objeto `ABOUT` en `dashboard.html` para cambiar nombre, enlaces o añadir LinkedIn y correo (quedan ocultos mientras estén vacíos).
+- Para agregar o corregir una traducción: las cadenas están en los objetos `T` (interfaz) y `NAMES` (datos de la base) de `dashboard.html`.
 
 ### Opciones de `server.py`
 
@@ -48,6 +55,8 @@ executive-dashboard/
 ├── server.py                   # Servidor + API (solo librería estándar)
 ├── load_olist.py               # Carga el dataset público de Olist
 ├── requirements.txt            # Dependencias opcionales (PostgreSQL)
+├── requirements-analysis.txt   # Dependencias del notebook de EDA
+├── analysis/                   # EDA: eda_olist.ipynb + figures/
 ├── data/                       # Bases SQLite y CSV crudos (no se suben a Git)
 │   └── raw/olist/              #   CSV de Kaggle
 └── sql/
@@ -85,7 +94,19 @@ En el dashboard, con Olist:
 - El **segmentador de categorías** (junto al mes) funciona como en Power BI: casillas por macro-categoría y por producto (ej. *Hogar y muebles › Muebles y decoración*), selección múltiple, grupos que se expanden y un buscador por texto que no distingue acentos. Sin nada marcado no se filtra. Aplica a los 6 KPIs y a la gráfica, resalta las categorías elegidas y filtra el Top 5.
   - Con más de una categoría o producto, *Clientes únicos* y *Ticket* se marcan como aproximados: un cliente que compró en varios se cuenta más de una vez.
   - `load_olist.py` atribuye los gastos a cada producto: la parte variable con su precio y flete reales, y el costo fijo según su participación en los ingresos (datasets `resumen_categoria`, `gastos_por_categoria_ingreso`, `resumen_producto` y `gastos_por_producto`). Con la base ficticia, los gastos se prorratean según los ingresos.
+- **Experiencia del cliente (datos reales):** tres KPIs extra (*Entregas a tiempo*, *Calificación media*, *Días de entrega*), un gráfico de % de entregas tardías vs. calificación, una tabla de cumplimiento por estado y una sección **Insights** calculada con los datos. Se alimentan de `entregas_mensual`, `entregas_estado` y `recompra`. Se calculan por pedido, así que **no usan el filtro de categorías** (el dashboard lo indica). Para tenerlos hay que volver a correr `python load_olist.py`, que ahora también carga la tabla `fact_pedidos`.
 - Es un dataset de solo lectura, así que el botón *Simular venta* se oculta.
+
+## Análisis exploratorio (EDA)
+
+[analysis/eda_olist.ipynb](analysis/eda_olist.ipynb) documenta el proceso analítico sobre los datos reales de Olist: auditoría de calidad, reglas de limpieza (con filas afectadas), ventas, categorías, geografía, entregas vs. reseñas, recompra y pagos, y cierra con insights y recomendaciones. Las gráficas quedan en [analysis/figures/](analysis/figures/).
+
+Titulares: el 8% de pedidos entregados tarde baja la calificación de 4.29 a 2.57 y genera el 34% de las reseñas negativas; solo el 3% de los clientes recompra; el crecimiento se estanca desde abr-2018.
+
+```bash
+pip install -r requirements-analysis.txt
+jupyter lab analysis/eda_olist.ipynb      # requiere los CSV en data/raw/olist/
+```
 
 ## Cómo fluye la data
 
@@ -101,6 +122,9 @@ Cada bloque `-- name: <clave>` de `02_queries.sql` es un dataset del JSON:
 | `gastos_categoria` | mes, categoria, gastos |
 | `ingresos_producto` | mes, producto, categoria, ingresos |
 | `actividad` | ts, tipo, titulo, detalle |
+| `entregas_mensual` *(opcional, Olist)* | mes, entregados, tardias, dias_total, resenas, estrellas, negativas, resenas_tarde, estrellas_tarde, negativas_tarde |
+| `entregas_estado` *(opcional, Olist)* | estado, pedidos, ingresos, entregados, tardias, dias_prom |
+| `recompra` *(opcional, Olist)* | clientes, recompradores |
 
 El navegador calcula los KPIs (ingresos, gastos, utilidad, margen y sus variaciones). `kpis_mensuales` (y `GET /api/kpis`) calcula lo mismo en SQL para validar.
 
@@ -135,4 +159,4 @@ La primera vez, `server.py` crea el esquema `exec_dash` y lo llena con 24 meses 
 
 ## Modo demo
 
-Si abres `dashboard.html` con doble clic (sin servidor), usa datos de muestra generados en el navegador con la misma forma que Olist e indica *Datos demo*. `?demo` fuerza ese modo y `?api=<url>` apunta a otra API.
+Si abres `dashboard.html` con doble clic (sin servidor), usa datos de muestra generados en el navegador con la misma forma que Olist e indica *Datos demo*. En este modo no aparecen las métricas de entregas ni los Insights, porque dependen de los pedidos reales. `?demo` fuerza ese modo y `?api=<url>` apunta a otra API.
