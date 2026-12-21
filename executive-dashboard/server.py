@@ -48,7 +48,7 @@ FUENTES = {
 DATASETS = ["ingresos_categoria", "gastos_categoria", "ingresos_producto", "actividad"]
 # Se ejecutan solo si existen en 02_queries.sql (el dashboard funciona sin ellos)
 DATASETS_OPCIONALES = ["resumen_mensual", "supuestos_gastos", "resumen_categoria", "gastos_por_categoria_ingreso",
-                       "resumen_producto", "gastos_por_producto"]
+                       "resumen_producto", "gastos_por_producto", "entregas_mensual", "entregas_estado", "recompra"]
 OLIST_FALTA = ("No existe data/olist.db. Para ver datos reales de Olist:\n"
                "1. Descarga https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce\n"
                "2. Descomprime los CSV en data/raw/olist/\n"
